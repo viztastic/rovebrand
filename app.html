@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@600;700;800;900&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#F1EFEB;font-family:'IBM Plex Sans',sans-serif;color:#171A1F;-webkit-font-smoothing:antialiased}a{color:#171A1F}a:hover{color:#008E7B}input[type=range]{accent-color:#00F5D4}</style>
+</helmet>
+<div data-screen-label="Ad platform" style="display:flex;flex-wrap:wrap;min-height:100vh">
+  <div style="flex:1 1 230px;background:#171A1F;color:#F4F6F5;display:flex;flex-direction:column">
+    <div style="padding:20px 22px;border-bottom:1px solid rgba(244,246,245,.1);display:flex;align-items:center;gap:10px">
+      <div style="background:#F4F6F5;color:#171A1F;font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:12px;padding:5px 8px">RV</div>
+      <div><div style="font-family:'Overpass',sans-serif;font-weight:900;font-size:14px;letter-spacing:.03em">ROVE ADS</div><div style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:rgba(244,246,245,.5)">ADVERTISER PLATFORM</div></div>
+    </div>
+    <div style="padding:14px 10px;display:flex;flex-direction:column;gap:2px">
+      <div onClick="{{ goCamps }}" style="padding:11px 14px;font-size:14px;font-weight:500;cursor:pointer;border-left:3px solid {{ campsUl }};background:{{ campsBg }};color:#F4F6F5">All campaigns</div>
+      <div onClick="{{ goDash }}" style="padding:11px 14px;font-size:14px;font-weight:500;cursor:pointer;border-left:3px solid {{ dashUl }};background:{{ dashBg }};color:#F4F6F5">Dashboard</div>
+      <div onClick="{{ goBuild }}" style="padding:11px 14px;font-size:14px;font-weight:500;cursor:pointer;border-left:3px solid {{ buildUl }};background:{{ buildBg }};color:#F4F6F5">New campaign</div>
+      <div onClick="{{ goReport }}" style="padding:11px 14px;font-size:14px;font-weight:500;cursor:pointer;border-left:3px solid {{ reportUl }};background:{{ reportBg }};color:#F4F6F5">Monthly report</div>
+      <div onClick="{{ goBill }}" style="padding:11px 14px;font-size:14px;font-weight:500;cursor:pointer;border-left:3px solid {{ billUl }};background:{{ billBg }};color:#F4F6F5">Billing</div>
+      <div onClick="{{ goCreative }}" style="padding:11px 14px;font-size:14px;font-weight:500;cursor:pointer;border-left:3px solid {{ creativeUl }};background:{{ creativeBg }};color:#F4F6F5">Creative</div>
+      <div onClick="{{ goSettings }}" style="padding:11px 14px;font-size:14px;font-weight:500;cursor:pointer;border-left:3px solid {{ settingsUl }};background:{{ settingsBg }};color:#F4F6F5">Settings</div>
+      <sc-if value="{{ isAgency }}" hint-placeholder-val="{{ false }}">
+        <div onClick="{{ goInvite }}" style="padding:11px 14px;font-size:14px;font-weight:500;cursor:pointer;border-left:3px solid {{ inviteUl }};background:{{ inviteBg }};color:#F4F6F5">Clients &amp; invites</div>
+      </sc-if>
+    </div>
+    <div style="margin-top:auto;padding:18px 22px;border-top:1px solid rgba(244,246,245,.1)">
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.1em;color:rgba(244,246,245,.4);margin-bottom:8px">ORGANISATION</div>
+      <div onClick="{{ toggleOrg }}" style="display:flex;justify-content:space-between;align-items:center;cursor:pointer;border:1px solid rgba(244,246,245,.2);padding:9px 12px;border-radius:2px">
+        <div><div style="font-size:13px;font-weight:600">{{ orgName }}</div><div style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:rgba(244,246,245,.5);margin-top:2px">{{ orgMeta }}</div></div>
+        <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:{{ accentLight }}">⇄</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;margin-top:12px">
+        <a href="index.html" style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.08em;color:rgba(244,246,245,.6);text-decoration:none">ROVEMEDIA.COM.AU →</a>
+        <span onClick="{{ goLogin }}" style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.08em;color:rgba(244,246,245,.6);cursor:pointer">SIGN OUT →</span>
+      </div>
+    </div>
+  </div>
+
+  <div style="flex:999 1 560px;min-width:0">
+    <sc-if value="{{ isCamps }}" hint-placeholder-val="{{ false }}">
+      <div data-screen-label="All campaigns" style="padding:32px clamp(16px,4vw,40px) 64px">
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;margin-bottom:20px">
+          <div>
+            <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;color:#6B6660">{{ orgLabel }}</div>
+            <h1 style="font-family:'Overpass',sans-serif;font-weight:900;font-size:30px;margin:6px 0 0">All campaigns</h1>
+          </div>
+          <button onClick="{{ goBuild }}" style="font-family:'Overpass',sans-serif;font-weight:800;font-size:12px;letter-spacing:.06em;text-transform:uppercase;background:{{ accent }};color:#171A1F;border:none;padding:11px 18px;border-radius:2px;cursor:pointer" style-hover="background: {{ accentHover }}">New campaign</button>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:14px">
+          <div style="background:#fff;border:1px solid rgba(23,26,31,.12);padding:18px 22px"><div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;color:#6B6660">LIVE CAMPAIGNS</div><div style="font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:28px;margin-top:6px">{{ liveCount }}</div></div>
+          <div style="background:#fff;border:1px solid rgba(23,26,31,.12);padding:18px 22px"><div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;color:#6B6660">SCREENS RUNNING</div><div style="font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:28px;margin-top:6px">{{ screensCount }}</div></div>
+          <div style="background:#fff;border:1px solid rgba(23,26,31,.12);padding:18px 22px"><div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;color:#6B6660">TOTAL SPEND / MO</div><div style="font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:28px;margin-top:6px">{{ totalSpend }}</div></div>
+          <div style="background:#fff;border:1px solid rgba(23,26,31,.12);padding:18px 22px"><div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;color:#6B6660">IMPRESSIONS · MTD</div><div style="font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:28px;margin-top:6px">{{ totalImp }}</div></div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px">
+          <sc-for list="{{ campFilters }}" as="f" hint-placeholder-count="4">
+            <span onClick="{{ f.pick }}" style="font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;padding:7px 14px;cursor:pointer;border:1px solid {{ f.border }};background:{{ f.bg }};color:{{ f.color }}">{{ f.name }}</span>
+          </sc-for>
+        </div>
+        <div style="background:#fff;border:1px solid rgba(23,26,31,.12);overflow-x:auto">
+          <div style="display:grid;grid-template-columns:{{ campCols }};padding:12px 22px;border-bottom:2px solid #171A1F;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.1em;color:#6B6660"><sc-if value="{{ isAgency }}" hint-placeholder-val="{{ false }}"><span>CLIENT</span></sc-if><span>CAMPAIGN</span><span>SCREENS</span><span>COVERAGE</span><span>SPEND / MO</span><span>PACING</span><span>STATUS</span></div>
+          <sc-for list="{{ campaigns }}" as="c" hint-placeholder-count="5">
+            <div onClick="{{ c.open }}" style="display:grid;grid-template-columns:{{ campCols }};padding:15px 22px;border-bottom:1px solid rgba(23,26,31,.08);align-items:center;font-size:13px;cursor:pointer" style-hover="background: {{ accentTint05 }}">
+              <sc-if value="{{ isAgency }}" hint-placeholder-val="{{ false }}"><span style="font-weight:600">{{ c.client }}</span></sc-if>
+              <span><span style="font-weight:600">{{ c.name }}</span><br><span style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#6B6660">{{ c.corridor }}</span></span>
+              <span style="font-family:'IBM Plex Mono',monospace">{{ c.screens }}</span>
+              <span style="font-family:'IBM Plex Mono',monospace">{{ c.coverage }}</span>
+              <span style="font-family:'IBM Plex Mono',monospace">{{ c.spend }}</span>
+              <span><span style="display:inline-block;width:70px;height:6px;background:rgba(23,26,31,.08);vertical-align:middle"><span style="display:block;height:6px;width:{{ c.pace }};background:{{ accent }}"></span></span> <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#6B6660">{{ c.pace }}</span></span>
+              <span style="font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:600;background:{{ c.chipBg }};color:{{ c.chipColor }};padding:4px 9px;justify-self:start">{{ c.status }}</span>
+            </div>
+          </sc-for>
+          <sc-if value="{{ campEmpty }}" hint-placeholder-val="{{ false }}">
+            <div style="padding:40px;text-align:center;font-size:13px;color:#6B6660">No campaigns match this filter.</div>
+          </sc-if>
+        </div>
+        <div style="font-size:12px;color:#6B6660;margin-top:12px">Click a live campaign to open its dashboard. {{ orgHint }}</div>
+      </div>
+    </sc-if>
+    <sc-if value="{{ isDash }}" hint-placeholder-val="{{ true }}">
+      <div data-screen-label="Campaign dashboard" style="padding:32px clamp(16px,4vw,40px) 64px">
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;margin-bottom:24px">
+          <div>
+            <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;color:#6B6660">CAMPAIGN · LIVE</div>
+            <h1 style="font-family:'Overpass',sans-serif;font-weight:900;font-size:30px;margin:6px 0 0">Sydney Rd corridor — 5 screens</h1>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <span style="display:inline-flex;align-items:center;gap:7px;font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;background:rgba(29,122,79,.12);color:#1D7A4F;padding:7px 13px;border-radius:2px"><span style="width:7px;height:7px;border-radius:50%;background:#1D7A4F"></span>5/5 SCREENS ONLINE</span>
+            <button onClick="{{ goReport }}" style="font-family:'Overpass',sans-serif;font-weight:800;font-size:12px;letter-spacing:.06em;text-transform:uppercase;background:#171A1F;color:#F4F6F5;border:none;padding:10px 16px;border-radius:2px;cursor:pointer">View report</button>
+          </div>
+        </div>
+        <sc-if value="{{ hasData }}" hint-placeholder-val="{{ true }}">
+          <sc-if value="{{ quoteUnpaid }}" hint-placeholder-val="{{ true }}">
+            <div style="background:rgba(0,245,212,.09);border:1px solid #00F5D4;padding:14px 20px;margin-bottom:14px;display:flex;flex-wrap:wrap;gap:10px 20px;justify-content:space-between;align-items:center">
+              <div><div style="font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:600;letter-spacing:.1em;color:#008E7B">QUOTE RV-Q-1408 READY</div><div style="font-size:13px;margin-top:3px"><strong>Spring listings push</strong> cleared creative review — approve the quote to lock its start date.</div></div>
+              <button onClick="{{ goQuote }}" style="font-family:'Overpass',sans-serif;font-weight:800;font-size:11px;letter-spacing:.06em;text-transform:uppercase;background:#171A1F;color:#F4F6F5;border:none;padding:10px 16px;border-radius:2px;cursor:pointer;flex:none">Review &amp; pay</button>
+            </div>
+          </sc-if>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:14px">
+            <div style="background:#fff;border:1px solid rgba(23,26,31,.12);padding:20px 24px"><div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;color:#6B6660">MODELLED IMPRESSIONS · MTD</div><div style="font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:30px;margin-top:8px">208,441</div><div style="font-size:12px;color:#1D7A4F;margin-top:4px">on pace for 415k · +0.5% vs June</div></div>
+            <div style="background:#fff;border:1px solid rgba(23,26,31,.12);padding:20px 24px"><div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;color:#6B6660">CORRIDOR COVERAGE</div><div style="font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:30px;margin-top:8px">94%</div><div style="font-size:12px;color:#6B6660;margin-top:4px">target ≥ 85% · Sydney Rd, Brunswick</div></div>
+            <div style="background:#fff;border:1px solid rgba(23,26,31,.12);padding:20px 24px"><div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;color:#6B6660">DISPLAY HOURS · MTD</div><div style="font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:30px;margin-top:8px">318</div><div style="font-size:12px;color:#6B6660;margin-top:4px">avg 63.6 hrs / screen</div></div>
+            <div style="background:#fff;border:1px solid rgba(23,26,31,.12);padding:20px 24px"><div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;color:#6B6660">SPEND PACING</div><div style="font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:30px;margin-top:8px">$1,393<span style="font-size:14px;color:#6B6660"> / $2,760</span></div><div style="height:6px;background:rgba(23,26,31,.08);margin-top:10px"><div style="height:6px;width:50%;background:{{ accent }}"></div></div></div>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:14px">
+            <div style="background:#fff;border:1px solid rgba(23,26,31,.12);padding:24px 28px">
+              <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 12px;margin-bottom:6px">
+                <h2 style="font-family:'Overpass',sans-serif;font-weight:800;font-size:19px;margin:0">Where your ads are — live</h2>
+                <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#6B6660">LAST 60 MIN · 5 UNITS REPORTING</div>
+              </div>
+              <div style="font-size:14px;color:#171A1F;margin-bottom:14px"><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:{{ accent }};margin-right:7px"></span><strong>4 of 5 screens</strong> are on your corridor right now.</div>
+              <svg viewBox="0 0 608 300" preserveAspectRatio="xMidYMid meet" style="display:block;width:100%;background:#EAE8E3">
+                <line x1="0" y1="40" x2="608" y2="32" style="stroke:#FBFAF8;stroke-width:5"></line>
+                <line x1="0" y1="110" x2="608" y2="104" style="stroke:#FBFAF8;stroke-width:5"></line>
+                <line x1="0" y1="180" x2="608" y2="174" style="stroke:#FBFAF8;stroke-width:5"></line>
+                <line x1="290" y1="219" x2="608" y2="214" style="stroke:#FBFAF8;stroke-width:4"></line>
+                <line x1="0" y1="272" x2="608" y2="266" style="stroke:#FBFAF8;stroke-width:5"></line>
+                <line x1="110" y1="0" x2="100" y2="300" style="stroke:#FBFAF8;stroke-width:4"></line>
+                <line x1="470" y1="0" x2="444" y2="300" style="stroke:#FBFAF8;stroke-width:5"></line>
+                <line x1="262" y1="0" x2="248" y2="300" style="stroke:#CFCAC1;stroke-width:2;stroke-dasharray:7 5"></line>
+                <line x1="300" y1="0" x2="284" y2="300" style="stroke:#FBFAF8;stroke-width:7"></line>
+                <line x1="299" y1="12" x2="285" y2="288" style="stroke:#171A1F;stroke-width:4;stroke-linecap:round"></line>
+                <text x="16" y="28" style="font-family:'IBM Plex Mono',monospace;font-size:9px;fill:#8A857C;letter-spacing:.08em">MORELAND RD</text>
+                <text x="16" y="98" style="font-family:'IBM Plex Mono',monospace;font-size:9px;fill:#8A857C;letter-spacing:.08em">ALBION ST</text>
+                <text x="16" y="168" style="font-family:'IBM Plex Mono',monospace;font-size:9px;fill:#8A857C;letter-spacing:.08em">VICTORIA ST</text>
+                <text x="330" y="207" style="font-family:'IBM Plex Mono',monospace;font-size:9px;fill:#8A857C;letter-spacing:.08em">GLENLYON RD</text>
+                <text x="16" y="260" style="font-family:'IBM Plex Mono',monospace;font-size:9px;fill:#8A857C;letter-spacing:.08em">BRUNSWICK RD</text>
+                <text x="312" y="60" transform="rotate(87 312 60)" style="font-family:'IBM Plex Mono',monospace;font-size:9px;fill:#5E5A53;letter-spacing:.08em;font-weight:600">SYDNEY RD</text>
+                <text x="480" y="64" transform="rotate(87 480 64)" style="font-family:'IBM Plex Mono',monospace;font-size:9px;fill:#8A857C;letter-spacing:.08em">LYGON ST</text>
+                <text x="120" y="64" transform="rotate(88 120 64)" style="font-family:'IBM Plex Mono',monospace;font-size:9px;fill:#8A857C;letter-spacing:.08em">MELVILLE RD</text>
+                <text x="236" y="292" transform="rotate(-87 236 292)" style="font-family:'IBM Plex Mono',monospace;font-size:8px;fill:#B3AEA4;letter-spacing:.08em">UPFIELD LINE</text>
+                <text x="500" y="290" style="font-family:'IBM Plex Mono',monospace;font-size:11px;fill:#C4BFB5;letter-spacing:.22em">BRUNSWICK</text>
+                <circle cx="297" cy="55" r="6" style="fill:{{ accent }};stroke:#fff;stroke-width:2;cursor:pointer"><title>RV-0031 · Camry 2021 — on corridor</title></circle>
+                <circle cx="293" cy="125" r="6" style="fill:{{ accent }};stroke:#fff;stroke-width:2;cursor:pointer"><title>RV-0033 · Corolla 2022 — on corridor</title></circle>
+                <circle cx="290" cy="195" r="6" style="fill:{{ accent }};stroke:#fff;stroke-width:2;cursor:pointer"><title>RV-0038 · RAV4 2020 — on corridor</title></circle>
+                <circle cx="287" cy="250" r="6" style="fill:{{ accent }};stroke:#fff;stroke-width:2;cursor:pointer"><title>RV-0041 · i30 2023 — on corridor</title></circle>
+                <circle cx="456" cy="160" r="10" style="fill:none;stroke:#A19C94;stroke-width:1.5;stroke-dasharray:3 3"></circle>
+                <circle cx="456" cy="160" r="6" style="fill:#A19C94;stroke:#fff;stroke-width:2;cursor:pointer"><title>RV-0044 · Camry 2019 — returning to corridor</title></circle>
+                <text x="380" y="148" style="font-family:'IBM Plex Mono',monospace;font-size:9px;fill:#6B6660;letter-spacing:.06em">RETURNING</text>
+              </svg>
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-top:12px;font-size:13px;color:#171A1F">
+                <div style="display:flex;gap:8px 22px;flex-wrap:wrap">
+                  <span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:{{ accent }};margin-right:7px"></span>On your corridor — 4 screens</span>
+                  <span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#A19C94;margin-right:7px"></span>Returning to corridor — 1 screen</span>
+                </div>
+                <span style="font-size:12px;color:#6B6660">Hover a dot to see the vehicle</span>
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:14px">
+              <div style="background:#fff;border:1px solid rgba(23,26,31,.12);padding:22px 26px">
+                <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;color:#6B6660;margin-bottom:14px">SCREENS ON THIS CAMPAIGN</div>
+                <div style="display:flex;flex-direction:column;gap:0;font-size:13px">
+                  <div style="display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid rgba(23,26,31,.08)"><span style="font-family:'IBM Plex Mono',monospace">RV-0031 · Camry 2021</span><span style="color:#1D7A4F;font-family:'IBM Plex Mono',monospace;font-size:11px">● ONLINE</span></div>
+                  <div style="display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid rgba(23,26,31,.08)"><span style="font-family:'IBM Plex Mono',monospace">RV-0033 · Corolla 2022</span><span style="color:#1D7A4F;font-family:'IBM Plex Mono',monospace;font-size:11px">● ONLINE</span></div>
+                  <div style="display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid rgba(23,26,31,.08)"><span style="font-family:'IBM Plex Mono',monospace">RV-0038 · RAV4 2020</span><span style="color:#1D7A4F;font-family:'IBM Plex Mono',monospace;font-size:11px">● ONLINE</span></div>
+                  <div style="display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid rgba(23,26,31,.08)"><span style="font-family:'IBM Plex Mono',monospace">RV-0041 · i30 2023</span><span style="color:#1D7A4F;font-family:'IBM Plex Mono',monospace;font-size:11px">● ONLINE</span></div>
+                  <div style="display:flex;justify-content:space-between;align-items:center;padding:9px 0"><span style="font-family:'IBM Plex Mono',monospace">RV-0044 · Camry 2019</span><span style="color:#1D7A4F;font-family:'IBM Plex Mono',monospace;font-size:11px">● ONLINE</span></div>
+                </div>
+              </div>
+              <div style="background:#fff;border:1px solid rgba(23,26,31,.12);padding:22px 26px">
+                <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;color:#6B6660;margin-bottom:12px">CREATIVE IN ROTATION</div>
+                <div style="display:flex;gap:10px;flex-wrap:wrap">
+                  <div style="flex:1;aspect-ratio:3/1;background:#171A1F;display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono',monospace;font-size:10px;color:#F4F6F5">SOLD-JUN.PNG</div>
+                  <div style="flex:1;aspect-ratio:3/1;background:#171A1F;display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono',monospace;font-size:10px;color:#F4F6F5">APPRAISAL.PNG</div>
+                </div>
+                <div style="font-size:12px;color:#6B6660;margin-top:10px">Next swap window: Mon 20 Jul, 6:00am</div>
+              </div>
+            </div>
+          </div>
+        </sc-if>
+        <sc-if value="{{ noData }}" hint-placeholder-val="{{ false }}">
+          <div style="background-color:#171A1F;background-image:radial-gradient(circle, rgba(244,246,245,.12) 1.2px, transparent 1.7px);background-size:10px 10px;padding:72px 40px;text-align:center">
+            <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.14em;color:rgba(244,246,245,.5)">NO CAMPAIGNS YET</div>
+            <div style="font-family:'Overpass',sans-serif;font-weight:900;font-size:32px;color:#F4F6F5;margin:14px 0 8px">Your screens are waiting.</div>
+            <p style="font-size:14px;color:rgba(244,246,245,.65);margin:0 0 24px">Build your first campaign in about four minutes. Live on the road within 5 business days.</p>
+            <button onClick="{{ goBuild }}" style="font-family:'Overpass',sans-serif;font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;background:{{ accent }};color:#171A1F;border:none;padding:14px 26px;border-radius:2px;cursor:pointer" style-hover="background: {{ accentHover }}">Start a campaign</button>
+          </div>
+        </sc-if>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isBuild }}" hint-placeholder-val="{{ false }}">
+      <div data-screen-label="Campaign builder" style="padding:32px clamp(16px,4vw,40px) 64px;display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">
+        <div style="flex:999 1 460px;min-width:0">
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;color:#6B6660">NEW CAMPAIGN</div>
+          <h1 style="font-family:'Overpass',sans-serif;font-weight:900;font-size:30px;margin:6px 0 18px">Build your corridor</h1>
+          <div style="background:#fff;border:1px solid rgba(23,26,31,.12);padding:24px 28px;margin-bottom:14px">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px">
+              <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;color:#6B6660">FIRST · NAME YOUR CAMPAIGN</div>
+              <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;color:{{ saveColor }}">{{ saveLabel }}</div>
+            </div>
+            <input value="{{ campName }}" onChange="{{ setCampName }}" placeholder="e.g. Winter appraisals" style="width:100%;box-sizing:border-box;font-family:'Overpass',sans-serif;font-weight:800;font-size:22px;padding:12px 14px;border:2px solid rgba(23,26,31,.15);border-radius:2px;background:#FBFAF8;color:#171A1F;outline:none" style-focus="border-color: {{ accent }}">
+            <div style="font-size:12px;color:#6B6660;margin-top:10px">Everything on this page auto-saves as a draft — leave and pick it up any time. Three steps follow:</div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:14px">
+              <div style="border:1px solid rgba(23,26,31,.12);background:#FBFAF8;padding:12px 14px">
+                <div style="display:flex;align-items:center;gap:9px"><span style="flex:none;width:22px;height:22px;background:{{ step1Bg }};color:{{ step1Fg }};font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center">1</span><span style="font-weight:600;font-size:13px">Pick corridors</span></div>
+                <div style="font-size:12px;color:#6B6660;margin-top:6px;line-height:1.5">The streets your ads will drive.</div>
+                <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:{{ accentText }};margin-top:6px">{{ step1Status }}</div>
+              </div>
+              <div style="border:1px solid rgba(23,26,31,.12);background:#FBFAF8;padding:12px 14px">
+                <div style="display:flex;align-items:center;gap:9px"><span style="flex:none;width:22px;height:22px;background:#171A1F;color:#F4F6F5;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center">2</span><span style="font-weight:600;font-size:13px">Daypart &amp; duration</span></div>
+                <div style="font-size:12px;color:#6B6660;margin-top:6px;line-height:1.5">When it runs, and for how long.</div>
+                <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:#6B6660;margin-top:6px">{{ step2Status }}</div>
+              </div>
+              <div style="border:1px solid rgba(23,26,31,.12);background:#FBFAF8;padding:12px 14px">
+                <div style="display:flex;align-items:center;gap:9px"><span style="flex:none;width:22px;height:22px;background:#171A1F;color:#F4F6F5;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center">3</span><span style="font-weight:600;font-size:13px">Creative</span></div>
+                <div style="font-size:12px;color:#6B6660;margin-top:6px;line-height:1.5">Upload artwork — instant pre-check.</div>
+                <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:#6B6660;margin-top:6px">{{ step3Status }}</div>
+              </div>
+            </div>
+          </div>
+          <div style="background:#fff;border:1px solid rgba(23,26,31,.12);padding:24px 28px;margin-bottom:14px">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:14px">
+              <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;color:#6B6660">1 · PICK CORRIDORS</div>
+              <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:#6B6660">TAP A ROUTE OR A TILE — SAME SELECTION</div>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;align-items:stretch">
+              <svg viewBox="0 0 400 330" preserveAspectRatio="xMidYMid meet" style="display:block;width:100%;height:100%;min-height:300px;background:#EAE8E3">
+                <path d="M55,252 C150,268 250,238 360,206" style="fill:none;stroke:#D7DBD6;stroke-width:7"></path>
+                <line x1="188" y1="150" x2="178" y2="193" style="stroke:#F7F6F3;stroke-width:4"></line>
+                <line x1="252" y1="148" x2="221" y2="190" style="stroke:#F7F6F3;stroke-width:4"></line>
+                <line x1="244" y1="228" x2="244" y2="250" style="stroke:#F7F6F3;stroke-width:4"></line>
+                <text x="100" y="70" style="font-family:'IBM Plex Mono',monospace;font-size:10px;fill:#C4BFB5;letter-spacing:.2em">BRUNSWICK</text>
+                <text x="298" y="242" style="font-family:'IBM Plex Mono',monospace;font-size:10px;fill:#C4BFB5;letter-spacing:.2em">RICHMOND</text>
+                <path d="M165,195 L215,185 L222,222 L172,232 Z" onClick="{{ corCbd.toggle }}" style="fill:rgba(255,255,255,.5);stroke:{{ corCbd.stroke }};stroke-width:{{ corCbd.sw }};cursor:pointer"><title>{{ corCbd.tip }}</title></path>
+                <path d="M186,35 L190,148" onClick="{{ corSydney.toggle }}" style="fill:none;stroke:{{ corSydney.stroke }};stroke-width:{{ corSydney.sw }};stroke-linecap:round;cursor:pointer"><title>{{ corSydney.tip }}</title></path>
+                <path d="M214,55 L211,150" onClick="{{ corLygon.toggle }}" style="fill:none;stroke:{{ corLygon.stroke }};stroke-width:{{ corLygon.sw }};stroke-linecap:round;cursor:pointer"><title>{{ corLygon.tip }}</title></path>
+                <path d="M305,38 L254,146" onClick="{{ corHigh.toggle }}" style="fill:none;stroke:{{ corHigh.stroke }};stroke-width:{{ corHigh.sw }};stroke-linecap:round;cursor:pointer"><title>{{ corHigh.tip }}</title></path>
+                <path d="M225,210 L335,203" onClick="{{ corBridge.toggle }}" style="fill:none;stroke:{{ corBridge.stroke }};stroke-width:{{ corBridge.sw }};stroke-linecap:round;cursor:pointer"><title>{{ corBridge.tip }}</title></path>
+                <path d="M243,252 L247,318" onClick="{{ corChapel.toggle }}" style="fill:none;stroke:{{ corChapel.stroke }};stroke-width:{{ corChapel.sw }};stroke-linecap:round;cursor:pointer"><title>{{ corChapel.tip }}</title></path>
+                <text x="174" y="85" transform="rotate(88 174 85)" style="font-family:'IBM Plex Mono',monospace;font-size:9px;fill:{{ corSydney.labelColor }};letter-spacing:.08em">SYDNEY RD</text>
+                <text x="226" y="92" transform="rotate(88 226 92)" style="font-family:'IBM Plex Mono',monospace;font-size:9px;fill:{{ corLygon.labelColor }};letter-spacing:.08em">LYGON ST</text>
+                <text x="296" y="98" style="font-family:'IBM Plex Mono',monospace;font-size:9px;fill:{{ corHigh.labelColor }};letter-spacing:.08em">HIGH ST</text>
+                <text x="252" y="194" style="font-family:'IBM Plex Mono',monospace;font-size:9px;fill:{{ corBridge.labelColor }};letter-spacing:.08em">BRIDGE RD</text>
+                <text x="256" y="292" style="font-family:'IBM Plex Mono',monospace;font-size:9px;fill:{{ corChapel.labelColor }};letter-spacing:.08em">CHAPEL ST</text>
+                <text x="180" y="214" style="font-family:'IBM Plex Mono',monospace;font-size:9px;fill:{{ corCbd.labelColor }};letter-spacing:.08em">CBD</text>
+              </svg>
+              <div style="display:grid;grid-template-columns:1fr;gap:10px;align-content:start">
+              <sc-for list="{{ corridors }}" as="c" hint-placeholder-count="5">
+                <div onClick="{{ c.toggle }}" style="border:2px solid {{ c.border }};background:{{ c.bg }};padding:14px 16px;cursor:pointer">
+                  <div style="display:flex;justify-content:space-between;align-items:center">
+                    <span style="font-weight:600;font-size:14px">{{ c.name }}</span>
+                    <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:{{ accentText }}">{{ c.tick }}</span>
+                  </div>
+                  <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#6B6660;margin-top:4px">{{ c.meta }}</div>
+                </div>
+              </sc-for>
+              </div>
+            </div>
+          </div>
+          <div style="background:#fff;border:1px solid rgba(23,26,31,.12);padding:24px 28px;margin-bottom:14px">
+            <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;color:#6B6660;margin-bottom:14px">2 · DAYPART &amp; DURATION</div>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px">
+              <sc-for list="{{ dayparts }}" as="d" hint-placeholder-count="3">
+                <div onClick="{{ d.pick }}" style="flex:1 1 140px;border:2px solid {{ d.border }};background:{{ d.bg }};padding:12px 14px;cursor:pointer;text-align:center">
+                  <div style="font-weight:600;font-size:13px">{{ d.name }}</div>
+                  <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#6B6660;margin-top:3px">{{ d.meta }}</div>
+                </div>
+              </sc-for>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px 16px;flex-wrap:wrap">
+              <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;color:#6B6660;width:110px">DURATION</span>
+              <sc-for list="{{ durations }}" as="d" hint-placeholder-count="4">
+                <div onClick="{{ d.pick }}" style="border:2px solid {{ d.border }};background:{{ d.bg }};padding:8px 16px;cursor:pointer;font-family:'IBM Plex Mono',monospace;font-size:13px">{{ d.name }}</div>
+              </sc-for>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px 16px;flex-wrap:wrap;margin-top:18px">
+              <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;color:#6B6660;width:110px">SCREENS</span>
+              <input type="range" min="1" max="20" value="{{ screens }}" onChange="{{ setScreens }}" style="flex:1">
+              <span style="font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:18px;width:30px;text-align:right">{{ screens }}</span>
+            </div>
+          </div>
+          <div style="background:#fff;border:1px solid rgba(23,26,31,.12);padding:24px 28px">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+              <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;color:#6B6660">3 · CREATIVE · AUTO PRE-CHECK</div>
+              <button style="font-family:'Overpass',sans-serif;font-weight:800;font-size:11px;letter-spacing:.06em;text-transform:uppercase;background:transparent;border:2px solid #171A1F;padding:7px 14px;border-radius:2px;cursor:pointer">Upload files</button>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <div style="display:flex;align-items:center;gap:14px;border:1px solid rgba(23,26,31,.12);padding:12px 14px">
+                <div style="width:84px;height:28px;background:#171A1F;flex:none;display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono',monospace;font-size:8px;color:#F4F6F5">SOLD-JUN</div>
+                <div style="flex:1"><div style="font-family:'IBM Plex Mono',monospace;font-size:13px">sold-june.png</div><div style="font-size:12px;color:#6B6660">960×320 · static · brightness OK · category OK</div></div>
+                <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;background:rgba(29,122,79,.12);color:#1D7A4F;padding:5px 11px">PASS</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:14px;border:1px solid rgba(179,64,30,.5);padding:12px 14px">
+                <div style="width:84px;height:28px;background:#171A1F;flex:none;display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono',monospace;font-size:8px;color:#F4F6F5">PROMO</div>
+                <div style="flex:1"><div style="font-family:'IBM Plex Mono',monospace;font-size:13px">promo-loop.gif</div><div style="font-size:12px;color:#B3401E">Animated creative — VIC rules require static while in motion. Export a still frame.</div></div>
+                <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;background:rgba(179,64,30,.12);color:#B3401E;padding:5px 11px">FAIL</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:14px;border:1px solid rgba(179,64,30,.5);padding:12px 14px">
+                <div style="width:84px;height:28px;background:#F1EFEB;border:1px solid rgba(23,26,31,.15);flex:none;display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono',monospace;font-size:8px;color:#6B6660">WHITE-BG</div>
+                <div style="flex:1"><div style="font-family:'IBM Plex Mono',monospace;font-size:13px">open-house-white.png</div><div style="font-size:12px;color:#B3401E">86% white coverage — exceeds night luminance budget. Invert or darken background.</div></div>
+                <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;background:rgba(179,64,30,.12);color:#B3401E;padding:5px 11px">FAIL</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:14px;border:1px solid rgba(23,26,31,.12);padding:12px 14px">
+                <div style="width:84px;height:28px;background:#171A1F;flex:none;display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono',monospace;font-size:8px;color:#F4F6F5">APPRAISE</div>
+                <div style="flex:1"><div style="font-family:'IBM Plex Mono',monospace;font-size:13px">appraisal-cta.png</div><div style="font-size:12px;color:#6B6660">960×320 · static · brightness OK · category OK</div></div>
+                <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;background:rgba(29,122,79,.12);color:#1D7A4F;padding:5px 11px">PASS</span>
+              </div>
+            </div>
+            <div style="font-size:12px;color:#6B6660;margin-top:12px">Passing assets go to human compliance review after checkout — typically cleared same business day.</div>
+          </div>
+        </div>
+        <div style="flex:1 1 300px;position:sticky;top:24px;background-color:#171A1F;background-image:radial-gradient(circle, rgba(244,246,245,.1) 1px, transparent 1.5px);background-size:9px 9px;padding:26px 28px">
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;color:rgba(244,246,245,.55)">LIVE ESTIMATE</div>
+          <div style="font-family:'Overpass',sans-serif;font-weight:800;font-size:16px;color:#F4F6F5;margin-top:8px">{{ campNameDisplay }}</div>
+          <div style="font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:40px;color:#F4F6F5;margin:10px 0 2px">{{ price }}<span style="font-size:15px;color:rgba(244,246,245,.55)">/mo</span></div>
+          <div style="font-size:12px;color:rgba(244,246,245,.6);margin-bottom:18px">{{ priceMeta }}</div>
+          <div style="display:flex;flex-direction:column;gap:8px;font-family:'IBM Plex Mono',monospace;font-size:12px;color:rgba(244,246,245,.75);border-top:1px solid rgba(244,246,245,.15);padding-top:14px">
+            <div style="display:flex;justify-content:space-between"><span>BASE ({{ screens }} × $650)</span><span>{{ basePrice }}</span></div>
+            <div style="display:flex;justify-content:space-between"><span>DAYPART FACTOR</span><span>{{ daypartFactor }}</span></div>
+            <div style="display:flex;justify-content:space-between"><span>TERM DISCOUNT</span><span>{{ termDiscount }}</span></div>
+            <div style="display:flex;justify-content:space-between"><span>EST. IMPRESSIONS</span><span style="color:{{ accentLight }}">{{ impressions }}/mo</span></div>
+          </div>
+          <button onClick="{{ checkoutGo }}" style="width:100%;margin-top:20px;font-family:'Overpass',sans-serif;font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;background:{{ accent }};color:#171A1F;border:none;padding:14px;border-radius:2px;cursor:pointer" style-hover="background: {{ accentHover }}">{{ checkoutLabel }}</button>
+          <div style="font-size:11px;color:rgba(244,246,245,.5);margin-top:10px;text-align:center">{{ checkoutNote }}</div>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isLogin }}" hint-placeholder-val="{{ false }}">
+      <div data-screen-label="Login" style="min-height:82vh;display:flex;align-items:center;justify-content:center;padding:40px 20px">
+        <div style="width:400px;max-width:100%">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:18px"><div style="background:#171A1F;color:#F4F6F5;font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:13px;padding:6px 9px">RV</div><span style="font-family:'Overpass',sans-serif;font-weight:900;font-size:18px">ROVE ADS</span></div>
+          <div style="background:#fff;border:1px solid rgba(23,26,31,.12);padding:28px 30px">
+            <h1 style="font-family:'Overpass',sans-serif;font-weight:800;font-size:22px;margin:0 0 6px">Sign in</h1>
+            <p style="font-size:13px;color:#6B6660;margin:0 0 18px">SSO, magic links and MFA supported.</p>
+            <div style="display:flex;flex-direction:column;gap:12px">
+              <label style="display:flex;flex-direction:column;gap:6px"><span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;color:#6B6660">EMAIL</span><input placeholder="you@business.com.au" style="font-size:15px;padding:11px 12px;border:2px solid rgba(23,26,31,.15);border-radius:2px;background:#FBFAF8;outline:none" style-focus="border-color: {{ accent }}"></label>
+              <label style="display:flex;flex-direction:column;gap:6px"><span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;color:#6B6660">PASSWORD</span><input type="password" placeholder="••••••••" style="font-size:15px;padding:11px 12px;border:2px solid rgba(23,26,31,.15);border-radius:2px;background:#FBFAF8;outline:none" style-focus="border-color: {{ accent }}"></label>
+            </div>
+            <button onClick="{{ goDash }}" style="width:100%;margin-top:18px;font-family:'Overpass',sans-serif;font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;background:{{ accent }};color:#171A1F;border:none;padding:13px;border-radius:2px;cursor:pointer" style-hover="background: {{ accentHover }}">Sign in</button>
+            <button onClick="{{ goDash }}" style="width:100%;margin-top:8px;font-family:'Overpass',sans-serif;font-weight:800;font-size:12px;letter-spacing:.06em;text-transform:uppercase;background:transparent;color:#171A1F;border:2px solid #171A1F;padding:11px;border-radius:2px;cursor:pointer">Email me a magic link</button>
+            <div style="display:flex;justify-content:space-between;font-size:12px;margin-top:16px">
+              <span onClick="{{ goReset }}" style="color:#008E7B;cursor:pointer;font-weight:600">Forgot password?</span>
+              <span style="color:#6B6660">New? <a href="app.html?view=build&guest=1" style="color:#008E7B;font-weight:600">Start a campaign</a></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isReset }}" hint-placeholder-val="{{ false }}">
+      <div data-screen-label="Password reset" style="min-height:82vh;display:flex;align-items:center;justify-content:center;padding:40px 20px">
+        <div style="width:400px;max-width:100%;background:#fff;border:1px solid rgba(23,26,31,.12);padding:28px 30px">
+          <h1 style="font-family:'Overpass',sans-serif;font-weight:800;font-size:22px;margin:0 0 6px">Reset password</h1>
+          <sc-if value="{{ resetNotSent }}" hint-placeholder-val="{{ true }}">
+            <p style="font-size:13px;color:#6B6660;margin:0 0 18px">We'll email a reset link — it expires in 30 minutes.</p>
+            <label style="display:flex;flex-direction:column;gap:6px"><span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;color:#6B6660">EMAIL</span><input placeholder="you@business.com.au" style="font-size:15px;padding:11px 12px;border:2px solid rgba(23,26,31,.15);border-radius:2px;background:#FBFAF8;outline:none" style-focus="border-color: {{ accent }}"></label>
+            <button onClick="{{ sendReset }}" style="width:100%;margin-top:18px;font-family:'Overpass',sans-serif;font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;background:{{ accent }};color:#171A1F;border:none;padding:13px;border-radius:2px;cursor:pointer" style-hover="background: {{ accentHover }}">Send reset link</button>
+          </sc-if>
+          <sc-if value="{{ resetSent }}" hint-placeholder-val="{{ false }}">
+            <div style="background:rgba(29,122,79,.1);border:1px solid rgba(29,122,79,.3);padding:14px 16px;font-size:13px;color:#1D7A4F;font-weight:600;margin-top:8px">✓ Link sent — check your inbox (and spam). It expires in 30 minutes.</div>
+          </sc-if>
+          <div onClick="{{ goLogin }}" style="font-size:12px;color:#008E7B;cursor:pointer;font-weight:600;margin-top:16px">← Back to sign in</div>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isQuote }}" hint-placeholder-val="{{ false }}">
+      <div data-screen-label="Quote and payment" style="padding:32px clamp(16px,4vw,40px) 64px;max-width:720px;margin:0 auto">
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;color:#6B6660">QUOTE RV-Q-1408 · CREATIVE APPROVED 16 JUL</div>
+        <h1 style="font-family:'Overpass',sans-serif;font-weight:900;font-size:30px;margin:6px 0 20px">Approve &amp; schedule</h1>
+        <sc-if value="{{ quoteUnpaid }}" hint-placeholder-val="{{ true }}">
+          <div style="background:#fff;border:1px solid rgba(23,26,31,.12);padding:26px 30px">
+            <div style="display:flex;flex-direction:column;gap:0;font-size:14px">
+              <div style="display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid rgba(23,26,31,.08)"><span style="color:#6B6660">Campaign</span><span style="font-weight:600">Spring listings push · Ray White Brunswick</span></div>
+              <div style="display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid rgba(23,26,31,.08)"><span style="color:#6B6660">Corridors</span><span style="font-family:'IBM Plex Mono',monospace">SYDNEY RD + LYGON ST · 8 SCREENS</span></div>
+              <div style="display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid rgba(23,26,31,.08)"><span style="color:#6B6660">Term</span><span style="font-family:'IBM Plex Mono',monospace">3 MONTHS · STARTS MON 3 AUG</span></div>
+              <div style="display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid rgba(23,26,31,.08)"><span style="color:#6B6660">Monthly</span><span style="font-family:'IBM Plex Mono',monospace">$4,190.00</span></div>
+              <div style="display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid rgba(23,26,31,.08)"><span style="color:#6B6660">GST (10%)</span><span style="font-family:'IBM Plex Mono',monospace">$419.00</span></div>
+              <div style="display:flex;justify-content:space-between;padding:12px 0"><span style="font-weight:600">First invoice, due today</span><span style="font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:18px">$4,609.00</span></div>
+            </div>
+          </div>
+          <div style="background:#fff;border:1px solid rgba(23,26,31,.12);padding:26px 30px;margin-top:14px">
+            <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;color:#6B6660;margin-bottom:14px">PAYMENT</div>
+            <div style="display:flex;flex-wrap:wrap;gap:12px">
+              <label style="display:flex;flex-direction:column;gap:6px;flex:2;min-width:200px"><span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;color:#6B6660">CARD NUMBER</span><input value="4111 1111 1111 4471" style="font-family:'IBM Plex Mono',monospace;font-size:14px;padding:11px 12px;border:2px solid rgba(23,26,31,.15);border-radius:2px;background:#FBFAF8;outline:none" style-focus="border-color: {{ accent }}"></label>
+              <label style="display:flex;flex-direction:column;gap:6px;width:90px"><span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;color:#6B6660">EXPIRY</span><input value="08/28" style="font-family:'IBM Plex Mono',monospace;font-size:14px;padding:11px 12px;border:2px solid rgba(23,26,31,.15);border-radius:2px;background:#FBFAF8;outline:none" style-focus="border-color: {{ accent }}"></label>
+              <label style="display:flex;flex-direction:column;gap:6px;width:70px"><span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;color:#6B6660">CVC</span><input value="•••" style="font-family:'IBM Plex Mono',monospace;font-size:14px;padding:11px 12px;border:2px solid rgba(23,26,31,.15);border-radius:2px;background:#FBFAF8;outline:none" style-focus="border-color: {{ accent }}"></label>
+            </div>
+            <button onClick="{{ payQuote }}" style="width:100%;margin-top:18px;font-family:'Overpass',sans-serif;font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;background:{{ accent }};color:#171A1F;border:none;padding:14px;border-radius:2px;cursor:pointer" style-hover="background: {{ accentHover }}">Approve &amp; pay $4,609.00</button>
+            <div style="font-size:11px;color:#6B6660;margin-top:10px;text-align:center">Then $4,609.00 on the 1st of each month · cancel free until first go-live</div>
+          </div>
+        </sc-if>
+        <sc-if value="{{ quotePaid }}" hint-placeholder-val="{{ false }}">
+          <div style="background-color:#171A1F;background-image:radial-gradient(circle, rgba(244,246,245,.12) 1.2px, transparent 1.7px);background-size:10px 10px;padding:40px 44px;text-align:center">
+            <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;color:rgba(244,246,245,.55)">PAID · RECEIPT RV-INV-2608 EMAILED</div>
+            <h2 style="font-family:'Overpass',sans-serif;font-weight:900;font-size:30px;color:#F4F6F5;margin:12px 0 8px">Scheduled.</h2>
+            <p style="font-size:14px;color:rgba(244,246,245,.75);margin:0 0 22px">Spring listings push goes live Mon 3 Aug — screens assigned 48 hours before start.</p>
+            <button onClick="{{ goDash }}" style="font-family:'Overpass',sans-serif;font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;background:{{ accent }};color:#171A1F;border:none;padding:13px 24px;border-radius:2px;cursor:pointer" style-hover="background: {{ accentHover }}">Back to dashboard</button>
+          </div>
+        </sc-if>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isCreative }}" hint-placeholder-val="{{ false }}">
+      <div data-screen-label="Creative library" style="padding:32px clamp(16px,4vw,40px) 64px;max-width:860px">
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;color:#6B6660">CREATIVE · ALL CAMPAIGNS</div>
+        <h1 style="font-family:'Overpass',sans-serif;font-weight:900;font-size:30px;margin:6px 0 20px">Creative library</h1>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div style="background:#fff;border:1px solid rgba(23,26,31,.12);padding:16px 18px;display:flex;flex-wrap:wrap;align-items:center;gap:14px">
+            <div style="width:96px;height:32px;background:#171A1F;flex:none;display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono',monospace;font-size:8px;color:#F4F6F5">SOLD-JUN</div>
+            <div style="flex:1;min-width:200px"><div style="font-family:'IBM Plex Mono',monospace;font-size:13px">sold-june.png</div><div style="font-size:12px;color:#6B6660">Winter appraisals · live on 5 screens · approved 12 Jul</div></div>
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;background:rgba(29,122,79,.12);color:#1D7A4F;padding:5px 11px">APPROVED</span>
+          </div>
+          <sc-if value="{{ creativeRejected }}" hint-placeholder-val="{{ true }}">
+            <div style="background:#fff;border:1px solid rgba(179,64,30,.5);padding:16px 18px">
+              <div style="display:flex;flex-wrap:wrap;align-items:center;gap:14px">
+                <div style="width:96px;height:32px;background:#F1EFEB;border:1px solid rgba(23,26,31,.15);flex:none;display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono',monospace;font-size:8px;color:#6B6660">WHITE-BG</div>
+                <div style="flex:1;min-width:200px"><div style="font-family:'IBM Plex Mono',monospace;font-size:13px">open-house-white.png</div><div style="font-size:12px;color:#B3401E">REJECTED · R-02 LUMINANCE — 86% white coverage exceeds the night budget</div></div>
+                <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;background:rgba(179,64,30,.12);color:#B3401E;padding:5px 11px">REJECTED</span>
+              </div>
+              <div style="background:rgba(179,64,30,.06);padding:12px 14px;margin-top:12px;font-size:13px;line-height:1.55"><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.1em;color:#B3401E">REVIEWER NOTE · L. TRAN</span><br>Invert the background (dark base, light type) or bring white coverage under 40%. Resubmissions are re-reviewed same business day — your slot is held.</div>
+              <button onClick="{{ fixCreative }}" style="margin-top:12px;font-family:'Overpass',sans-serif;font-weight:800;font-size:12px;letter-spacing:.06em;text-transform:uppercase;background:{{ accent }};color:#171A1F;border:none;padding:11px 18px;border-radius:2px;cursor:pointer" style-hover="background: {{ accentHover }}">Upload fixed version</button>
+            </div>
+          </sc-if>
+          <sc-if value="{{ creativeResub }}" hint-placeholder-val="{{ false }}">
+            <div style="background:#fff;border:1px solid rgba(23,26,31,.12);padding:16px 18px;display:flex;flex-wrap:wrap;align-items:center;gap:14px">
+              <div style="width:96px;height:32px;background:#171A1F;flex:none;display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono',monospace;font-size:8px;color:#F4F6F5">OPEN-HSE-DK</div>
+              <div style="flex:1;min-width:200px"><div style="font-family:'IBM Plex Mono',monospace;font-size:13px">open-house-dark.png</div><div style="font-size:12px;color:#008E7B">Resubmitted just now — replaces open-house-white.png · re-review same business day</div></div>
+              <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;background:rgba(23,26,31,.08);color:#6B6660;padding:5px 11px">IN REVIEW</span>
+            </div>
+          </sc-if>
+          <div style="background:#fff;border:1px solid rgba(23,26,31,.12);padding:16px 18px;display:flex;flex-wrap:wrap;align-items:center;gap:14px">
+            <div style="width:96px;height:32px;background:#171A1F;flex:none;display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono',monospace;font-size:8px;color:#F4F6F5">APPRAISE</div>
+            <div style="flex:1;min-width:200px"><div style="font-family:'IBM Plex Mono',monospace;font-size:13px">appraisal-cta.png</div><div style="font-size:12px;color:#6B6660">Spring listings push · submitted 16 Jul, 2:04pm</div></div>
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;background:rgba(23,26,31,.08);color:#6B6660;padding:5px 11px">IN REVIEW</span>
+          </div>
+        </div>
+        <div style="font-size:12px;color:#6B6660;margin-top:12px">Rejections always carry a reason code and a plain-language fix. Same-day re-review, no re-submission limit.</div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isSettings }}" hint-placeholder-val="{{ false }}">
+      <div data-screen-label="Campaign settings" style="padding:32px clamp(16px,4vw,40px) 64px;max-width:720px">
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;color:#6B6660">SETTINGS · WINTER APPRAISALS</div>
+        <div style="display:flex;align-items:center;gap:12px;margin:6px 0 20px;flex-wrap:wrap">
+          <h1 style="font-family:'Overpass',sans-serif;font-weight:900;font-size:30px;margin:0">Campaign settings</h1>
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:600;background:{{ statusBg }};color:{{ statusColor }};padding:5px 11px">{{ statusLabel }}</span>
+        </div>
+        <div style="background:#fff;border:1px solid rgba(23,26,31,.12);padding:24px 28px;margin-bottom:14px">
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;color:#6B6660;margin-bottom:14px">EDIT</div>
+          <label style="display:flex;flex-direction:column;gap:6px;max-width:380px"><span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;color:#6B6660">CAMPAIGN NAME</span><input value="Winter appraisals" style="font-size:15px;padding:11px 12px;border:2px solid rgba(23,26,31,.15);border-radius:2px;background:#FBFAF8;outline:none" style-focus="border-color: {{ accent }}"></label>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid rgba(23,26,31,.08);margin-top:14px;font-size:14px"><span><strong>Screens &amp; corridors</strong> — Sydney Rd · 5 screens</span><span onClick="{{ goBuild }}" style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#008E7B;cursor:pointer;font-weight:600">EDIT IN BUILDER →</span></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:13px 0;font-size:14px"><span><strong>Creative swap window</strong> — fortnightly, Mondays 6am</span><span style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#008E7B;cursor:pointer;font-weight:600">CHANGE →</span></div>
+          <div style="font-size:12px;color:#6B6660;margin-top:8px">Screen-count changes apply from the next billing cycle; we confirm the new price before anything changes.</div>
+        </div>
+        <div style="background:#fff;border:1px solid rgba(23,26,31,.12);padding:24px 28px;margin-bottom:14px">
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;color:#6B6660;margin-bottom:12px">PAUSE</div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap">
+            <div style="font-size:13px;color:#6B6660;line-height:1.55;max-width:420px">Paused screens fall back to house ads within 15 minutes. Billing pauses pro-rata from tomorrow; your corridor hold is kept for up to 30 days.</div>
+            <button onClick="{{ togglePause }}" style="font-family:'Overpass',sans-serif;font-weight:800;font-size:12px;letter-spacing:.06em;text-transform:uppercase;background:transparent;color:#171A1F;border:2px solid #171A1F;padding:11px 18px;border-radius:2px;cursor:pointer;flex:none">{{ pauseLabel }}</button>
+          </div>
+        </div>
+        <div style="background:#fff;border:1px solid rgba(23,26,31,.12);border-left:4px solid #B3401E;padding:24px 28px">
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;color:#B3401E;margin-bottom:12px">END CAMPAIGN</div>
+          <sc-if value="{{ notEnding }}" hint-placeholder-val="{{ true }}">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap">
+              <div style="font-size:13px;color:#6B6660;line-height:1.55;max-width:420px">Ends at month end (31 Jul). No cancellation fee within your term rules; the corridor hold is released to the waitlist.</div>
+              <button onClick="{{ cancelCamp }}" style="font-family:'Overpass',sans-serif;font-weight:800;font-size:12px;letter-spacing:.06em;text-transform:uppercase;background:transparent;color:#B3401E;border:2px solid #B3401E;padding:11px 18px;border-radius:2px;cursor:pointer;flex:none">End at month end</button>
+            </div>
+          </sc-if>
+          <sc-if value="{{ ending }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap">
+              <div style="font-size:13px;line-height:1.55"><strong>Scheduled to end 31 Jul.</strong> Final report and invoice arrive 1 Aug. Changed your mind?</div>
+              <span onClick="{{ undoCancel }}" style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#008E7B;cursor:pointer;font-weight:600">KEEP RUNNING →</span>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isInvite }}" hint-placeholder-val="{{ false }}">
+      <div data-screen-label="Clients and invites" style="padding:32px clamp(16px,4vw,40px) 64px;max-width:760px">
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;color:#6B6660">BLOOM MEDIA CO. · CLIENT ACCESS</div>
+        <h1 style="font-family:'Overpass',sans-serif;font-weight:900;font-size:30px;margin:6px 0 20px">Clients &amp; invites</h1>
+        <div style="background:#fff;border:1px solid rgba(23,26,31,.12);padding:24px 28px;margin-bottom:14px">
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;color:#6B6660;margin-bottom:14px">INVITE A CLIENT</div>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end">
+            <label style="display:flex;flex-direction:column;gap:6px;flex:1;min-width:220px"><span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;color:#6B6660">CLIENT EMAIL</span><input placeholder="owner@client.com.au" style="font-size:14px;padding:11px 12px;border:2px solid rgba(23,26,31,.15);border-radius:2px;background:#FBFAF8;outline:none" style-focus="border-color: {{ accent }}"></label>
+            <button onClick="{{ sendInvite }}" style="font-family:'Overpass',sans-serif;font-weight:800;font-size:12px;letter-spacing:.06em;text-transform:uppercase;background:{{ accent }};color:#171A1F;border:none;padding:12px 20px;border-radius:2px;cursor:pointer" style-hover="background: {{ accentHover }}">Send invite</button>
+          </div>
+          <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap">
+            <div onClick="{{ pickRoleReports }}" style="flex:1;min-width:200px;border:2px solid {{ roleRepBorder }};background:{{ roleRepBg }};padding:12px 14px;cursor:pointer"><div style="font-weight:600;font-size:13px">Reports only</div><div style="font-size:12px;color:#6B6660;margin-top:2px">Sees their campaigns and monthly reports.</div></div>
+            <div onClick="{{ pickRoleApprove }}" style="flex:1;min-width:200px;border:2px solid {{ roleAppBorder }};background:{{ roleAppBg }};padding:12px 14px;cursor:pointer"><div style="font-weight:600;font-size:13px">Approve + reports</div><div style="font-size:12px;color:#6B6660;margin-top:2px">Can also approve creative and quotes for their brand.</div></div>
+          </div>
+          <div style="font-size:12px;color:#6B6660;margin-top:10px">Clients never see other clients, your margin, or agency billing.</div>
+        </div>
+        <div style="background:#fff;border:1px solid rgba(23,26,31,.12)">
+          <div style="display:grid;grid-template-columns:1fr 150px 130px;padding:12px 22px;border-bottom:2px solid #171A1F;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.1em;color:#6B6660"><span>CLIENT</span><span>ROLE</span><span>STATUS</span></div>
+          <sc-if value="{{ invSent }}" hint-placeholder-val="{{ false }}">
+            <div style="display:grid;grid-template-columns:1fr 150px 130px;padding:14px 22px;border-bottom:1px solid rgba(23,26,31,.08);align-items:center;font-size:13px;background:rgba(0,245,212,.05)">
+              <span><span style="font-weight:600">New client</span> <span style="color:#6B6660">— owner@client.com.au</span></span>
+              <span style="font-family:'IBM Plex Mono',monospace;font-size:11px">{{ invRoleLabel }}</span>
+              <span style="font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:600;background:rgba(0,245,212,.15);color:#008E7B;padding:4px 9px;justify-self:start">JUST SENT</span>
+            </div>
+          </sc-if>
+          <div style="display:grid;grid-template-columns:1fr 150px 130px;padding:14px 22px;border-bottom:1px solid rgba(23,26,31,.08);align-items:center;font-size:13px">
+            <span><span style="font-weight:600">Ray White Brunswick</span> <span style="color:#6B6660">— danielle@rwbrunswick.com.au</span></span>
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:11px">APPROVE + REPORTS</span>
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:600;background:rgba(29,122,79,.12);color:#1D7A4F;padding:4px 9px;justify-self:start">ACTIVE</span>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 150px 130px;padding:14px 22px;border-bottom:1px solid rgba(23,26,31,.08);align-items:center;font-size:13px">
+            <span><span style="font-weight:600">Barkly Square</span> <span style="color:#6B6660">— marketing@barklysquare.com.au</span></span>
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:11px">REPORTS ONLY</span>
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:600;background:rgba(29,122,79,.12);color:#1D7A4F;padding:4px 9px;justify-self:start">ACTIVE</span>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 150px 130px;padding:14px 22px;align-items:center;font-size:13px">
+            <span><span style="font-weight:600">F45 Prahran</span> <span style="color:#6B6660">— studio@f45prahran.com.au</span></span>
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:11px">REPORTS ONLY</span>
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:#6B6660">SENT 14 JUL · <span style="color:#008E7B;cursor:pointer;font-weight:600">RESEND</span></span>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isSignup }}" hint-placeholder-val="{{ false }}">
+      <div data-screen-label="Post-submit signup" style="padding:48px clamp(16px,4vw,40px) 64px;max-width:680px;margin:0 auto">
+        <div style="background-color:#171A1F;background-image:radial-gradient(circle, rgba(244,246,245,.12) 1.2px, transparent 1.7px);background-size:10px 10px;padding:32px 36px">
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;color:rgba(244,246,245,.55)">CAMPAIGN SUBMITTED · PENDING CREATIVE REVIEW</div>
+          <div style="font-family:'Overpass',sans-serif;font-weight:900;font-size:28px;color:#F4F6F5;margin:12px 0 6px">{{ campNameDisplay }} is in the queue.</div>
+          <div style="font-size:14px;color:rgba(244,246,245,.7);line-height:1.6">Creative review typically clears same business day. Nothing is charged until you approve the final quote.</div>
+        </div>
+        <div style="background:#fff;border:1px solid rgba(23,26,31,.12);padding:28px 32px;margin-top:14px">
+          <h2 style="font-family:'Overpass',sans-serif;font-weight:800;font-size:21px;margin:0 0 6px">Create your account to track it</h2>
+          <p style="font-size:13px;color:#6B6660;margin:0 0 20px">Takes 30 seconds — your draft is already saved and will be linked to this email.</p>
+          <div style="display:flex;flex-direction:column;gap:14px">
+            <label style="display:flex;flex-direction:column;gap:6px"><span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;color:#6B6660">BUSINESS NAME</span><input placeholder="e.g. Ray White Brunswick" style="font-family:'IBM Plex Sans',sans-serif;font-size:15px;padding:11px 12px;border:2px solid rgba(23,26,31,.15);border-radius:2px;background:#FBFAF8;outline:none" style-focus="border-color: {{ accent }}"></label>
+            <label style="display:flex;flex-direction:column;gap:6px"><span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;color:#6B6660">WORK EMAIL</span><input placeholder="you@business.com.au" style="font-family:'IBM Plex Sans',sans-serif;font-size:15px;padding:11px 12px;border:2px solid rgba(23,26,31,.15);border-radius:2px;background:#FBFAF8;outline:none" style-focus="border-color: {{ accent }}"></label>
+            <label style="display:flex;flex-direction:column;gap:6px"><span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;color:#6B6660">MOBILE</span><input placeholder="04XX XXX XXX" style="font-family:'IBM Plex Sans',sans-serif;font-size:15px;padding:11px 12px;border:2px solid rgba(23,26,31,.15);border-radius:2px;background:#FBFAF8;outline:none" style-focus="border-color: {{ accent }}"></label>
+          </div>
+          <button onClick="{{ finishSignup }}" style="width:100%;margin-top:20px;font-family:'Overpass',sans-serif;font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;background:{{ accent }};color:#171A1F;border:none;padding:14px;border-radius:2px;cursor:pointer" style-hover="background: {{ accentHover }}">Create account &amp; track campaign</button>
+          <div style="font-size:11px;color:#6B6660;margin-top:10px;text-align:center">No payment details required now · cancel any time before launch</div>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isDone }}" hint-placeholder-val="{{ false }}">
+      <div data-screen-label="Signup complete" style="padding:48px clamp(16px,4vw,40px) 64px;max-width:680px;margin:0 auto">
+        <div style="background:#fff;border:1px solid rgba(23,26,31,.12);padding:32px 36px">
+          <div style="display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:.1em;background:rgba(29,122,79,.12);color:#1D7A4F;padding:5px 11px">✓ ACCOUNT CREATED</div>
+          <h2 style="font-family:'Overpass',sans-serif;font-weight:900;font-size:26px;margin:14px 0 20px">You're set — {{ campNameDisplay }} is in review.</h2>
+          <div style="display:flex;flex-direction:column;gap:0">
+            <div style="display:flex;gap:14px;padding:13px 0;border-bottom:1px solid rgba(23,26,31,.08)"><span style="flex:none;width:24px;height:24px;background:#171A1F;color:#F4F6F5;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center">1</span><div><div style="font-weight:600;font-size:14px">Creative review</div><div style="font-size:13px;color:#6B6660">Typically same business day — we'll email you either way.</div></div></div>
+            <div style="display:flex;gap:14px;padding:13px 0;border-bottom:1px solid rgba(23,26,31,.08)"><span style="flex:none;width:24px;height:24px;background:#171A1F;color:#F4F6F5;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center">2</span><div><div style="font-weight:600;font-size:14px">You approve &amp; pay</div><div style="font-size:13px;color:#6B6660">Final quote lands in your inbox — nothing charged before you confirm.</div></div></div>
+            <div style="display:flex;gap:14px;padding:13px 0"><span style="flex:none;width:24px;height:24px;background:#171A1F;color:#F4F6F5;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center">3</span><div><div style="font-weight:600;font-size:14px">Live on the road</div><div style="font-size:13px;color:#6B6660">Within 5 business days of approval.</div></div></div>
+          </div>
+          <button onClick="{{ goDash }}" style="margin-top:22px;font-family:'Overpass',sans-serif;font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;background:{{ accent }};color:#171A1F;border:none;padding:13px 24px;border-radius:2px;cursor:pointer" style-hover="background: {{ accentHover }}">Open your dashboard</button>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isReport }}" hint-placeholder-val="{{ false }}">
+      <div data-screen-label="Monthly report" style="padding:32px clamp(16px,4vw,40px) 64px">
+        <div style="max-width:860px;margin:0 auto">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:16px">
+            <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#6B6660">SHAREABLE LINK · rovemedia.com.au/r/rwb-jun26 · anyone with link can view</div>
+            <button style="font-family:'Overpass',sans-serif;font-weight:800;font-size:11px;letter-spacing:.06em;text-transform:uppercase;background:#171A1F;color:#F4F6F5;border:none;padding:9px 15px;border-radius:2px;cursor:pointer">Copy link</button>
+          </div>
+          <div style="background:#fff;border:1px solid rgba(23,26,31,.12)">
+            <div style="background-color:#171A1F;background-image:radial-gradient(circle, rgba(244,246,245,.12) 1.2px, transparent 1.7px);background-size:10px 10px;padding:36px clamp(20px,4vw,44px)">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start">
+                <div>
+                  <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;color:rgba(244,246,245,.55)">MONTHLY CAMPAIGN REPORT · JUNE 2026</div>
+                  <h1 style="font-family:'Overpass',sans-serif;font-weight:900;font-size:32px;color:#F4F6F5;margin:10px 0 4px">Ray White Brunswick</h1>
+                  <div style="font-size:14px;color:rgba(244,246,245,.7)">Sydney Rd corridor · 5 screens · $2,760/mo</div>
+                </div>
+                <div style="background:#F4F6F5;color:#171A1F;font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:12px;padding:6px 10px">RV</div>
+              </div>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));border-bottom:1px solid rgba(23,26,31,.12)">
+              <div style="padding:24px 30px;border-right:1px solid rgba(23,26,31,.12)"><div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;color:#6B6660">MODELLED IMPRESSIONS</div><div style="font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:32px;margin-top:6px">412,908</div><div style="font-size:12px;color:#1D7A4F;margin-top:2px">+4.2% vs May</div></div>
+              <div style="padding:24px 30px;border-right:1px solid rgba(23,26,31,.12)"><div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;color:#6B6660">KM ON CORRIDOR</div><div style="font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:32px;margin-top:6px">3,120</div><div style="font-size:12px;color:#6B6660;margin-top:2px">94% corridor coverage</div></div>
+              <div style="padding:24px 30px"><div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;color:#6B6660">DISPLAY HOURS</div><div style="font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:32px;margin-top:6px">642</div><div style="font-size:12px;color:#6B6660;margin-top:2px">98.4% screen uptime</div></div>
+            </div>
+            <div style="padding:30px clamp(20px,4vw,44px);border-bottom:1px solid rgba(23,26,31,.12)">
+              <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;color:#6B6660;margin-bottom:16px">WHERE YOUR AD TRAVELLED · PATH HEAT</div>
+              <div style="display:flex;flex-direction:column;gap:12px">
+                <div><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px"><span>Sydney Rd — Brunswick / Coburg</span><span style="font-family:'IBM Plex Mono',monospace;color:#6B6660">241,502 imp</span></div><div style="height:14px;background:rgba(23,26,31,.06)"><div style="height:14px;width:94%;background:#171A1F"></div></div></div>
+                <div><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px"><span>Lygon St — East Brunswick spillover</span><span style="font-family:'IBM Plex Mono',monospace;color:#6B6660">98,113 imp</span></div><div style="height:14px;background:rgba(23,26,31,.06)"><div style="height:14px;width:41%;background:rgba(23,26,31,.45)"></div></div></div>
+                <div><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px"><span>Melbourne CBD — transit</span><span style="font-family:'IBM Plex Mono',monospace;color:#6B6660">73,293 imp</span></div><div style="height:14px;background:rgba(23,26,31,.06)"><div style="height:14px;width:28%;background:rgba(23,26,31,.22)"></div></div></div>
+              </div>
+            </div>
+            <div style="padding:30px clamp(20px,4vw,44px);border-bottom:1px solid rgba(23,26,31,.12);display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:30px">
+              <div>
+                <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;color:#6B6660;margin-bottom:12px">BRANDED-SEARCH LIFT</div>
+                <div style="height:150px;background-image:repeating-linear-gradient(45deg, rgba(23,26,31,.05) 0 8px, transparent 8px 16px);border:1px dashed rgba(23,26,31,.25);display:flex;align-items:center;justify-content:center;text-align:center;padding:0 20px"><span style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#6B6660">[ CHART — “ray white brunswick” search volume,<br>campaign period vs prior 3-month baseline ]</span></div>
+                <div style="font-size:12px;color:#6B6660;margin-top:8px">Google Trends proxy · direction indicative, not causal</div>
+              </div>
+              <div>
+                <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;color:#6B6660;margin-bottom:12px">NOTES FROM YOUR ACCOUNT CONTACT</div>
+                <p style="font-size:14px;line-height:1.7;margin:0">Coverage held above target all month. Wednesday evening peaks (school pickup + commute overlap on Sydney Rd) delivered your cheapest impressions — worth weighting the July creative toward appraisals for that window.</p>
+              </div>
+            </div>
+            <div style="padding:26px clamp(20px,4vw,44px);display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;background:#F1EFEB">
+              <div><div style="font-weight:600;font-size:15px">Renew for August at the same rate</div><div style="font-size:13px;color:#6B6660;margin-top:2px">Corridor holds are released 7 days before month end.</div></div>
+              <button style="font-family:'Overpass',sans-serif;font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;background:{{ accent }};color:#171A1F;border:none;padding:13px 24px;border-radius:2px;cursor:pointer" style-hover="background: {{ accentHover }}">Renew campaign</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isBill }}" hint-placeholder-val="{{ false }}">
+      <div data-screen-label="Billing" style="padding:32px clamp(16px,4vw,40px) 64px">
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;color:#6B6660">BILLING</div>
+        <h1 style="font-family:'Overpass',sans-serif;font-weight:900;font-size:30px;margin:6px 0 24px">Invoices &amp; payment</h1>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;align-items:start">
+          <div style="background:#fff;border:1px solid rgba(23,26,31,.12);overflow-x:auto">
+            <div style="display:grid;grid-template-columns:130px 1fr 120px 110px 90px;padding:12px 22px;border-bottom:2px solid #171A1F;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.1em;color:#6B6660"><span>INVOICE</span><span>PERIOD</span><span>AMOUNT</span><span>STATUS</span><span></span></div>
+            <sc-for list="{{ invoices }}" as="inv" hint-placeholder-count="4">
+              <div style="display:grid;grid-template-columns:130px 1fr 120px 110px 90px;padding:15px 22px;border-bottom:1px solid rgba(23,26,31,.08);align-items:center;font-size:13px">
+                <span style="font-family:'IBM Plex Mono',monospace">{{ inv.id }}</span>
+                <span>{{ inv.period }}</span>
+                <span style="font-family:'IBM Plex Mono',monospace">{{ inv.amount }}</span>
+                <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;color:{{ inv.color }}">{{ inv.status }}</span>
+                <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:{{ accentText }};cursor:pointer">PDF ↓</span>
+              </div>
+            </sc-for>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:14px">
+            <div style="background:#fff;border:1px solid rgba(23,26,31,.12);padding:22px 26px">
+              <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;color:#6B6660;margin-bottom:12px">PAYMENT METHOD</div>
+              <div style="font-family:'IBM Plex Mono',monospace;font-size:14px">VISA •••• 4471</div>
+              <div style="font-size:12px;color:#6B6660;margin-top:4px">Charged on the 1st · next: 01 Aug 2026</div>
+              <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:{{ accentText }};margin-top:12px;cursor:pointer">CHANGE →</div>
+            </div>
+            <div style="background:#fff;border:1px solid rgba(23,26,31,.12);padding:22px 26px">
+              <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;color:#6B6660;margin-bottom:12px">BILLING ENTITY</div>
+              <div style="font-size:14px;font-weight:600">Ray White Brunswick P/L</div>
+              <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#6B6660;margin-top:4px">ABN 21 004 887 341<br>142 Sydney Rd, Brunswick 3056</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: 1440}, &quot;accent&quot;: {&quot;editor&quot;: &quot;color&quot;, &quot;default&quot;: &quot;#00F5D4&quot;, &quot;options&quot;: [&quot;#00C9AE&quot;, &quot;#00E8C6&quot;, &quot;#00F5D4&quot;, &quot;#00E0FF&quot;], &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Brand&quot;}, &quot;dataState&quot;: {&quot;editor&quot;: &quot;enum&quot;, &quot;default&quot;: &quot;populated&quot;, &quot;options&quot;: [&quot;populated&quot;, &quot;empty&quot;], &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Prototype states&quot;}}">
+class Component extends DCLogic {
+  state = {
+    view: new URLSearchParams(location.search).get('view') || 'dash',
+    guest: new URLSearchParams(location.search).get('guest') === '1',
+    campName: '',
+    saved: 'idle',
+    resetSent: false, quotePaid: false, creativeFixed: false, campStatus: 'live', ending: false, invSent: false, invRole: 'approve',
+    sel: ['sydney'],
+    daypart: 'all',
+    duration: 3,
+    screens: 5,
+    org: 'agency',
+    campFilter: 'ALL',
+  };
+  renderVals() {
+    const acc = this.props.accent ?? '#00F5D4';
+    const ch = [1,3,5].map(i => parseInt(acc.slice(i, i + 2), 16));
+    const mixc = (p, t) => '#' + ch.map(c => Math.round(c + (t - c) * p).toString(16).padStart(2, '0')).join('');
+    const accHover = mixc(.15, 0), accText = mixc(.42, 0), accLight = mixc(.35, 255);
+    const tint = (a) => 'rgba(' + ch.join(',') + ',' + a + ')';
+    const v = this.state.view;
+    const go = (view) => () => { this.setState({ view }); window.scrollTo(0, 0); };
+    const hasData = (this.props.dataState ?? 'populated') === 'populated';
+    const corridorData = [
+      { id: 'sydney', name: 'Sydney Rd', meta: 'BRUNSWICK–COBURG · 7 SLOTS FREE' },
+      { id: 'chapel', name: 'Chapel St', meta: 'WINDSOR–STH YARRA · 3 SLOTS FREE' },
+      { id: 'bridge', name: 'Bridge Rd', meta: 'RICHMOND · 9 SLOTS FREE' },
+      { id: 'cbd', name: 'Melbourne CBD', meta: 'CBD · 12 SLOTS FREE' },
+      { id: 'high', name: 'High St', meta: 'NORTHCOTE · 6 SLOTS FREE' },
+      { id: 'lygon', name: 'Lygon St', meta: 'CARLTON–E. BRUNSWICK · 4 SLOTS FREE' },
+    ];
+    const corridors = corridorData.map(c => {
+      const on = this.state.sel.includes(c.id);
+      return { ...c, border: on ? acc : 'rgba(23,26,31,.15)', bg: on ? tint(.07) : '#fff', tick: on ? '■ SELECTED' : '□',
+        stroke: on ? acc : '#BFBAB0', sw: on ? 7 : 5, labelColor: on ? '#171A1F' : '#8A857C', tip: c.name + ' — ' + c.meta,
+        toggle: () => this.setState(s => ({ sel: on ? s.sel.filter(x => x !== c.id) : [...s.sel, c.id] })) };
+    });
+    const corById = Object.fromEntries(corridors.map(c => [c.id, c]));
+    const daypartData = [
+      { id: 'all', name: 'All day', meta: '6AM–12AM · ×1.0', f: 1 },
+      { id: 'peak', name: 'Peaks only', meta: '7–10AM + 4–7PM · ×0.7', f: 0.7 },
+      { id: 'eve', name: 'Evenings', meta: '5PM–12AM · ×0.55', f: 0.55 },
+    ];
+    const dayparts = daypartData.map(d => ({ ...d,
+      border: this.state.daypart === d.id ? acc : 'rgba(23,26,31,.15)',
+      bg: this.state.daypart === d.id ? tint(.07) : '#fff',
+      pick: () => this.setState({ daypart: d.id }) }));
+    const durData = [ { m: 1, disc: 0 }, { m: 3, disc: 0.05 }, { m: 6, disc: 0.1 }, { m: 12, disc: 0.15 } ];
+    const durations = durData.map(d => ({ name: d.m + ' mo',
+      border: this.state.duration === d.m ? acc : 'rgba(23,26,31,.15)',
+      bg: this.state.duration === d.m ? tint(.07) : '#fff',
+      pick: () => this.setState({ duration: d.m }) }));
+    const f = daypartData.find(d => d.id === this.state.daypart).f;
+    const disc = durData.find(d => d.m === this.state.duration).disc;
+    const n = this.state.screens;
+    const base = n * 650;
+    const total = Math.round(base * f * (1 - disc));
+    const money = (x) => '$' + x.toLocaleString('en-AU');
+    const invoices = [
+      { id: 'INV-2607', period: 'July 2026 · Sydney Rd corridor ×5', amount: '$3,036.00', status: 'DUE 01 AUG', color: accText },
+      { id: 'INV-2606', period: 'June 2026 · Sydney Rd corridor ×5', amount: '$3,036.00', status: 'PAID', color: '#1D7A4F' },
+      { id: 'INV-2605', period: 'May 2026 · Sydney Rd corridor ×5', amount: '$3,036.00', status: 'PAID', color: '#1D7A4F' },
+      { id: 'INV-2604', period: 'Apr 2026 · Single screen, Sydney Rd', amount: '$715.00', status: 'PAID', color: '#1D7A4F' },
+    ];
+    const agency = this.state.org === 'agency';
+    const chips = {
+      LIVE: { bg: 'rgba(29,122,79,.12)', color: '#1D7A4F' },
+      SCHEDULED: { bg: tint(.14), color: accText },
+      'IN REVIEW': { bg: 'rgba(23,26,31,.08)', color: '#6B6660' },
+      ENDED: { bg: 'rgba(161,156,148,.18)', color: '#A19C94' },
+    };
+    const agencyCamps = [
+      { client: 'Ray White Brunswick', name: 'Winter appraisals', corridor: 'SYDNEY RD · 5 SCREENS', screens: '5', coverage: '94%', spend: '$2,760', spendN: 2760, imp: 208441, pace: '50%', status: 'LIVE' },
+      { client: 'Barkly Square', name: 'Mid-year sale', corridor: 'SYDNEY RD · 4 SCREENS', screens: '4', coverage: '91%', spend: '$2,210', spendN: 2210, imp: 164200, pace: '48%', status: 'LIVE' },
+      { client: 'F45 Prahran', name: '8-week challenge', corridor: 'CHAPEL ST · 3 SCREENS', screens: '3', coverage: '88%', spend: '$1,725', spendN: 1725, imp: 121080, pace: '52%', status: 'LIVE' },
+      { client: 'Corner Hotel', name: 'Gig season Aug', corridor: 'BRIDGE RD · 3 SCREENS', screens: '3', coverage: '—', spend: '$1,725', spendN: 0, imp: 0, pace: '0%', status: 'SCHEDULED' },
+      { client: 'Palace Cinemas', name: 'MIFF program', corridor: 'HIGH ST · 2 SCREENS', screens: '2', coverage: '—', spend: '$1,196', spendN: 0, imp: 0, pace: '0%', status: 'IN REVIEW' },
+      { client: 'Lucky Coq', name: 'Autumn happy hour', corridor: 'CHAPEL ST · 3 SCREENS', screens: '3', coverage: '90%', spend: '$1,725', spendN: 0, imp: 0, pace: '100%', status: 'ENDED' },
+    ];
+    const soloCamps = [
+      { client: 'Ray White Brunswick', name: 'Winter appraisals', corridor: 'SYDNEY RD · 5 SCREENS', screens: '5', coverage: '94%', spend: '$2,760', spendN: 2760, imp: 208441, pace: '50%', status: 'LIVE' },
+      { client: 'Ray White Brunswick', name: 'Spring listings push', corridor: 'SYDNEY RD + LYGON ST · 8 SCREENS', screens: '8', coverage: '—', spend: '$4,190', spendN: 0, imp: 0, pace: '0%', status: 'SCHEDULED' },
+      { client: 'Ray White Brunswick', name: 'Autumn auctions', corridor: 'SYDNEY RD · 5 SCREENS', screens: '5', coverage: '93%', spend: '$2,760', spendN: 0, imp: 0, pace: '100%', status: 'ENDED' },
+    ];
+    const allCamps = agency ? agencyCamps : soloCamps;
+    const cf = this.state.campFilter;
+    const shown = allCamps.filter(c => cf === 'ALL' || c.status === cf);
+    const campaigns = shown.map(c => ({ ...c,
+      chipBg: chips[c.status].bg, chipColor: chips[c.status].color,
+      open: () => { if (c.status === 'LIVE') { this.setState({ view: 'dash' }); window.scrollTo(0, 0); } } }));
+    const campFilters = ['ALL', 'LIVE', 'SCHEDULED', 'IN REVIEW', 'ENDED'].map(name => ({ name,
+      border: cf === name ? acc : 'rgba(23,26,31,.2)',
+      bg: cf === name ? tint(.1) : '#fff',
+      color: cf === name ? accText : '#6B6660',
+      pick: () => this.setState({ campFilter: name }) }));
+    const live = allCamps.filter(c => c.status === 'LIVE');
+    return {
+      accent: acc,
+      corSydney: corById.sydney, corChapel: corById.chapel, corBridge: corById.bridge, corCbd: corById.cbd, corHigh: corById.high, corLygon: corById.lygon,
+      campName: this.state.campName,
+      setCampName: (e) => { clearTimeout(this._saveT); this.setState({ campName: e.target.value, saved: 'saving' }); this._saveT = setTimeout(() => this.setState({ saved: 'saved' }), 700); },
+      campNameDisplay: this.state.campName || 'Untitled campaign',
+      saveLabel: this.state.saved === 'saving' ? 'SAVING…' : this.state.saved === 'saved' ? '✓ DRAFT SAVED' : 'AUTO-SAVES AS YOU TYPE',
+      saveColor: this.state.saved === 'saved' ? '#1D7A4F' : '#6B6660',
+      step1Bg: this.state.sel.length ? acc : '#171A1F', step1Fg: this.state.sel.length ? '#171A1F' : '#F4F6F5',
+      step1Status: this.state.sel.length ? '✓ ' + this.state.sel.length + ' SELECTED' : 'UP NEXT',
+      step2Status: this.state.duration + ' MO · ' + n + ' SCREENS · ADJUST BELOW',
+      step3Status: '2 OF 4 PASSING',
+      isSignup: v === 'signup', isDone: v === 'done',
+      isLogin: v === 'login', isReset: v === 'reset', isQuote: v === 'quote', isCreative: v === 'creative', isSettings: v === 'settings', isInvite: v === 'invite',
+      goLogin: go('login'), goReset: go('reset'), goQuote: go('quote'), goCreative: go('creative'), goSettings: go('settings'), goInvite: go('invite'),
+      creativeUl: v === 'creative' ? acc : 'transparent', creativeBg: v === 'creative' ? 'rgba(244,246,245,.07)' : 'transparent',
+      settingsUl: v === 'settings' ? acc : 'transparent', settingsBg: v === 'settings' ? 'rgba(244,246,245,.07)' : 'transparent',
+      inviteUl: v === 'invite' ? acc : 'transparent', inviteBg: v === 'invite' ? 'rgba(244,246,245,.07)' : 'transparent',
+      sendReset: () => this.setState({ resetSent: true }),
+      resetSent: this.state.resetSent, resetNotSent: !this.state.resetSent,
+      payQuote: () => { this.setState({ quotePaid: true }); window.scrollTo(0, 0); },
+      quotePaid: this.state.quotePaid, quoteUnpaid: !this.state.quotePaid,
+      fixCreative: () => this.setState({ creativeFixed: true }),
+      creativeRejected: !this.state.creativeFixed, creativeResub: this.state.creativeFixed,
+      statusLabel: this.state.ending ? 'ENDING 31 JUL' : this.state.campStatus === 'paused' ? 'PAUSED' : 'LIVE',
+      statusBg: this.state.ending ? 'rgba(179,64,30,.12)' : this.state.campStatus === 'paused' ? 'rgba(23,26,31,.08)' : 'rgba(29,122,79,.12)',
+      statusColor: this.state.ending ? '#B3401E' : this.state.campStatus === 'paused' ? '#6B6660' : '#1D7A4F',
+      pauseLabel: this.state.campStatus === 'paused' ? 'Resume campaign' : 'Pause campaign',
+      togglePause: () => this.setState(st => ({ campStatus: st.campStatus === 'paused' ? 'live' : 'paused' })),
+      cancelCamp: () => this.setState({ ending: true }),
+      undoCancel: () => this.setState({ ending: false }),
+      ending: this.state.ending, notEnding: !this.state.ending,
+      sendInvite: () => this.setState({ invSent: true }),
+      invSent: this.state.invSent,
+      invRoleLabel: this.state.invRole === 'approve' ? 'APPROVE + REPORTS' : 'REPORTS ONLY',
+      pickRoleApprove: () => this.setState({ invRole: 'approve' }),
+      pickRoleReports: () => this.setState({ invRole: 'reports' }),
+      roleAppBorder: this.state.invRole === 'approve' ? acc : 'rgba(23,26,31,.15)', roleAppBg: this.state.invRole === 'approve' ? tint(.07) : '#fff',
+      roleRepBorder: this.state.invRole === 'reports' ? acc : 'rgba(23,26,31,.15)', roleRepBg: this.state.invRole === 'reports' ? tint(.07) : '#fff',
+      checkoutLabel: this.state.guest ? 'Submit campaign' : 'Continue to checkout',
+      checkoutGo: this.state.guest ? go('signup') : go('dash'),
+      checkoutNote: this.state.guest ? 'No account or payment yet — you sign up after submitting' : 'No lock-in beyond selected term · GST added at checkout',
+      finishSignup: () => { this.setState({ guest: false, view: 'done' }); window.scrollTo(0, 0); }, accentHover: accHover, accentText: accText, accentLight: accLight, accentTint05: tint(.05),
+      isCamps: v === 'camps', goCamps: go('camps'),
+      campsUl: v === 'camps' ? acc : 'transparent', campsBg: v === 'camps' ? 'rgba(244,246,245,.07)' : 'transparent',
+      isAgency: agency,
+      toggleOrg: () => this.setState(s => ({ org: s.org === 'agency' ? 'solo' : 'agency' })),
+      orgName: this.state.guest ? 'Guest draft' : (agency ? 'Bloom Media Co.' : 'Ray White Brunswick'),
+      orgMeta: this.state.guest ? 'SIGN UP AFTER SUBMIT' : (agency ? 'AGENCY · 6 CLIENTS' : 'ACCT RV-A-0214'),
+      orgLabel: agency ? 'BLOOM MEDIA CO. · AGENCY ACCOUNT · 6 CLIENTS' : 'RAY WHITE BRUNSWICK · RV-A-0214',
+      orgHint: agency ? 'Clients see only their own campaigns and reports; your agency margin is set per client under Billing.' : 'Running ads for multiple businesses? Ask us about agency accounts.',
+      campCols: agency ? '150px minmax(200px,1.4fr) 80px 100px 110px 150px 110px' : 'minmax(200px,1.4fr) 80px 100px 110px 150px 110px',
+      liveCount: live.length,
+      screensCount: live.reduce((a, c) => a + Number(c.screens), 0),
+      totalSpend: '$' + live.reduce((a, c) => a + c.spendN, 0).toLocaleString('en-AU'),
+      totalImp: Math.round(live.reduce((a, c) => a + c.imp, 0) / 1000) + 'k',
+      campaigns, campFilters, campEmpty: shown.length === 0,
+      isDash: v === 'dash', isBuild: v === 'build', isReport: v === 'report', isBill: v === 'bill',
+      goDash: go('dash'), goBuild: go('build'), goReport: go('report'), goBill: go('bill'),
+      dashUl: v === 'dash' ? acc : 'transparent', dashBg: v === 'dash' ? 'rgba(244,246,245,.07)' : 'transparent',
+      buildUl: v === 'build' ? acc : 'transparent', buildBg: v === 'build' ? 'rgba(244,246,245,.07)' : 'transparent',
+      reportUl: v === 'report' ? acc : 'transparent', reportBg: v === 'report' ? 'rgba(244,246,245,.07)' : 'transparent',
+      billUl: v === 'bill' ? acc : 'transparent', billBg: v === 'bill' ? 'rgba(244,246,245,.07)' : 'transparent',
+      hasData, noData: !hasData,
+      corridors, dayparts, durations,
+      screens: n,
+      setScreens: (e) => this.setState({ screens: Number(e.target.value) }),
+      price: money(total),
+      priceMeta: this.state.sel.length + ' corridor(s) · ' + n + ' screens · ' + this.state.duration + '-month term',
+      basePrice: money(base),
+      daypartFactor: '×' + f.toFixed(2),
+      termDiscount: '−' + Math.round(disc * 100) + '%',
+      impressions: '~' + Math.round(n * 80 * f).toLocaleString('en-AU') + 'k',
+      invoices,
+    };
+  }
+}
+</script>
+</body>
+</html>

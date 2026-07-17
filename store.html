@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@600;700;800;900&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#F1EFEB;font-family:'IBM Plex Sans',sans-serif;color:#171A1F;-webkit-font-smoothing:antialiased}a{color:#171A1F}a:hover{color:#008E7B}input[type=range]{accent-color:#00F5D4}</style>
+</helmet>
+<div data-screen-label="Purchase and finance">
+  <div style="background:#171A1F">
+    <div style="max-width:1120px;margin:0 auto;padding:0 40px;display:flex;align-items:center;justify-content:space-between;height:60px">
+      <div style="display:flex;align-items:center;gap:10px">
+        <div style="background:#00F5D4;color:#171A1F;font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:12px;padding:5px 8px">RV</div>
+        <span style="font-family:'Overpass',sans-serif;font-weight:900;font-size:15px;color:#F1EFEB;letter-spacing:.02em">ROVE ONE · FLEET STORE</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:4px">
+        <span onClick="{{ goBuy }}" style="font-size:13px;font-weight:600;cursor:pointer;padding:8px 14px;color:{{ buyColor }};background:{{ buyBg }};border-radius:2px">Buy outright</span>
+        <span onClick="{{ goRto }}" style="font-size:13px;font-weight:600;cursor:pointer;padding:8px 14px;color:{{ rtoColor }};background:{{ rtoBg }};border-radius:2px">Rent-to-own</span>
+        <span onClick="{{ goTrack }}" style="font-size:13px;font-weight:600;cursor:pointer;padding:8px 14px;color:{{ trackColor }};background:{{ trackBg }};border-radius:2px">Order tracking</span>
+        <span onClick="{{ goStmt }}" style="font-size:13px;font-weight:600;cursor:pointer;padding:8px 14px;color:{{ stmtColor }};background:{{ stmtBg }};border-radius:2px">Payouts</span>
+        <a href="index.html" style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.08em;color:#F4F6F5;text-decoration:none;margin-left:16px">ROVEMEDIA.COM.AU →</a>
+      </div>
+    </div>
+  </div>
+
+  <sc-if value="{{ isBuy }}" hint-placeholder-val="{{ true }}">
+    <div data-screen-label="Fleet direct purchase" style="max-width:1120px;margin:0 auto;padding:36px 40px 80px;display:grid;grid-template-columns:1fr 340px;gap:24px;align-items:start">
+      <div>
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;color:#6B6660">DIRECT PURCHASE · VOLUME PRICING</div>
+        <h1 style="font-family:'Overpass',sans-serif;font-weight:900;font-size:30px;margin:6px 0 24px">Configure your order</h1>
+        <div style="background:#fff;border:1px solid rgba(23,26,31,.12);padding:24px 28px;margin-bottom:14px">
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;color:#6B6660;margin-bottom:16px">1 · QUANTITY</div>
+          <div style="display:flex;align-items:center;gap:18px">
+            <input type="range" min="5" max="50" value="{{ qty }}" onChange="{{ setQty }}" style="flex:1">
+            <span style="font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:32px;width:60px;text-align:right">{{ qty }}</span>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:18px">
+            <div style="border:2px solid {{ tier1Border }};background:{{ tier1Bg }};padding:14px 16px;text-align:center"><div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#6B6660">5–9 UNITS</div><div style="font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:20px;margin-top:4px">$3,950<span style="font-size:12px;color:#6B6660">/unit</span></div></div>
+            <div style="border:2px solid {{ tier2Border }};background:{{ tier2Bg }};padding:14px 16px;text-align:center"><div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#6B6660">10–19 UNITS</div><div style="font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:20px;margin-top:4px">$3,650<span style="font-size:12px;color:#6B6660">/unit</span></div></div>
+            <div style="border:2px solid {{ tier3Border }};background:{{ tier3Bg }};padding:14px 16px;text-align:center"><div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#6B6660">20–50 UNITS</div><div style="font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:20px;margin-top:4px">$3,350<span style="font-size:12px;color:#6B6660">/unit</span></div></div>
+          </div>
+        </div>
+        <div style="background:#fff;border:1px solid rgba(23,26,31,.12);padding:24px 28px;margin-bottom:14px">
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;color:#6B6660;margin-bottom:16px">2 · INSTALL SCHEDULING</div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <div onClick="{{ pickDepot }}" style="flex:1;min-width:200px;border:2px solid {{ depotBorder }};background:{{ depotBg }};padding:16px 18px;cursor:pointer"><div style="font-weight:600;font-size:15px">At our depot</div><div style="font-size:13px;color:#6B6660;margin-top:4px;line-height:1.5">Brunswick or Footscray. 4 vehicles/day, free.</div></div>
+            <div onClick="{{ pickOnsite }}" style="flex:1;min-width:200px;border:2px solid {{ onsiteBorder }};background:{{ onsiteBg }};padding:16px 18px;cursor:pointer"><div style="font-weight:600;font-size:15px">At your depot</div><div style="font-size:13px;color:#6B6660;margin-top:4px;line-height:1.5">Mobile crew, 6 vehicles/day. +$90/unit, metro Melbourne.</div></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:14px;margin-top:16px;background:#F1EFEB;padding:13px 16px">
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;color:#6B6660">EARLIEST START</span>
+            <span style="font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:14px">MON 27 JUL 2026</span>
+            <span style="font-size:12px;color:#6B6660">· {{ installDays }} install days for {{ qty }} units</span>
+          </div>
+        </div>
+        <div style="background:#fff;border:1px solid rgba(23,26,31,.12);padding:24px 28px">
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;color:#6B6660;margin-bottom:16px">3 · BILLING</div>
+          <div style="display:flex;gap:14px;flex-wrap:wrap;margin-bottom:16px">
+            <label style="display:flex;flex-direction:column;gap:6px;flex:1;min-width:220px"><span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;color:#6B6660">COMPANY</span><input value="Kwik Couriers Pty Ltd" style="font-size:14px;padding:11px 12px;border:1px solid rgba(23,26,31,.3);border-radius:2px"></label>
+            <label style="display:flex;flex-direction:column;gap:6px;width:200px"><span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;color:#1D7A4F">ABN — VERIFIED ✓</span><input value="83 602 118 447" style="font-family:'IBM Plex Mono',monospace;font-size:14px;padding:11px 12px;border:1px solid #1D7A4F;border-radius:2px"></label>
+          </div>
+          <div style="display:flex;gap:10px">
+            <div onClick="{{ payCard }}" style="border:2px solid {{ cardBorder }};background:{{ cardBg }};padding:12px 18px;cursor:pointer;font-size:14px;font-weight:600">Pay by card</div>
+            <div onClick="{{ payInvoice }}" style="border:2px solid {{ invBorder }};background:{{ invBg }};padding:12px 18px;cursor:pointer;font-size:14px;font-weight:600">Invoice — NET 14</div>
+          </div>
+        </div>
+      </div>
+      <div style="position:sticky;top:24px">
+        <div style="background-color:#171A1F;background-image:radial-gradient(circle, rgba(244,246,245,.1) 1px, transparent 1.5px);background-size:9px 9px;padding:26px 28px">
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;color:rgba(244,246,245,.55)">ORDER SUMMARY</div>
+          <div style="font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:36px;color:#F4F6F5;margin:10px 0 2px">{{ total }}</div>
+          <div style="font-size:12px;color:rgba(244,246,245,.6);margin-bottom:16px">ex GST · {{ qty }} × Rove One @ {{ unitPrice }}</div>
+          <div style="display:flex;flex-direction:column;gap:8px;font-family:'IBM Plex Mono',monospace;font-size:12px;color:rgba(244,246,245,.75);border-top:1px solid rgba(244,246,245,.15);padding-top:14px">
+            <div style="display:flex;justify-content:space-between"><span>HARDWARE</span><span>{{ hardware }}</span></div>
+            <div style="display:flex;justify-content:space-between"><span>INSTALL</span><span>{{ installCost }}</span></div>
+            <div style="display:flex;justify-content:space-between"><span>VOLUME SAVING</span><span style="color:#F4F6F5">{{ saving }}</span></div>
+            <div style="display:flex;justify-content:space-between"><span>GST (10%)</span><span>{{ gst }}</span></div>
+            <div style="display:flex;justify-content:space-between;border-top:1px solid rgba(244,246,245,.15);padding-top:10px"><span>TOTAL INC GST</span><span style="color:#F4F6F5">{{ totalInc }}</span></div>
+          </div>
+          <button style="width:100%;margin-top:20px;font-family:'Overpass',sans-serif;font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;background:#00F5D4;color:#171A1F;border:none;padding:14px;border-radius:2px;cursor:pointer">{{ checkoutLabel }}</button>
+          <div style="font-size:11px;color:rgba(244,246,245,.5);margin-top:10px;text-align:center">36-mo warranty · 48-hr service guarantee included · buy-back schedule applies</div>
+        </div>
+        <div style="background:#fff;border:1px solid rgba(23,26,31,.12);padding:18px 22px;margin-top:14px">
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;color:#6B6660;margin-bottom:8px">EACH UNIT EARNS</div>
+          <div style="font-size:13px;line-height:1.6">~$300/mo gross ad revenue at current fill, 70% share = <span style="font-family:'IBM Plex Mono',monospace;font-weight:600">$210/mo</span>. Hardware pays back in <span style="font-family:'IBM Plex Mono',monospace;font-weight:600">{{ payback }} months</span>.</div>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ isRto }}" hint-placeholder-val="{{ false }}">
+    <div data-screen-label="Rent-to-own application" style="max-width:820px;margin:0 auto;padding:36px 40px 80px">
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;color:#6B6660">RENT-TO-OWN · $149/MO · 36 MONTHS · $0 UPFRONT</div>
+      <h1 style="font-family:'Overpass',sans-serif;font-weight:900;font-size:30px;margin:6px 0 20px">Application</h1>
+      <div style="display:flex;gap:6px;margin-bottom:24px">
+        <div style="flex:1;height:5px;background:{{ rtoBar1 }}"></div><div style="flex:1;height:5px;background:{{ rtoBar2 }}"></div><div style="flex:1;height:5px;background:{{ rtoBar3 }}"></div>
+      </div>
+      <sc-if value="{{ rto1 }}" hint-placeholder-val="{{ true }}">
+        <div style="background:#fff;border:1px solid rgba(23,26,31,.12);padding:28px 32px">
+          <h2 style="font-family:'Overpass',sans-serif;font-weight:800;font-size:20px;margin:0 0 18px">1 · Business &amp; vehicles</h2>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+            <label style="display:flex;flex-direction:column;gap:6px"><span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;color:#6B6660">BUSINESS NAME</span><input value="Kwik Couriers Pty Ltd" style="font-size:14px;padding:11px 12px;border:1px solid rgba(23,26,31,.3);border-radius:2px"></label>
+            <label style="display:flex;flex-direction:column;gap:6px"><span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;color:#6B6660">ABN</span><input value="83 602 118 447" style="font-family:'IBM Plex Mono',monospace;font-size:14px;padding:11px 12px;border:1px solid rgba(23,26,31,.3);border-radius:2px"></label>
+            <label style="display:flex;flex-direction:column;gap:6px"><span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;color:#6B6660">VEHICLES TO FIT</span><input value="12" style="font-family:'IBM Plex Mono',monospace;font-size:14px;padding:11px 12px;border:1px solid rgba(23,26,31,.3);border-radius:2px"></label>
+            <label style="display:flex;flex-direction:column;gap:6px"><span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;color:#6B6660">FLEET TYPE</span><select style="font-size:14px;padding:11px 12px;border:1px solid rgba(23,26,31,.3);border-radius:2px;background:#fff"><option>Courier / delivery vans</option><option>Rideshare sedans</option><option>Mixed</option></select></label>
+          </div>
+          <div style="background:#F1EFEB;padding:16px 20px;margin-top:18px">
+            <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;color:#008E7B;margin-bottom:6px">PAYOUT-FLOOR GUARANTEE · FIRST 6 MONTHS</div>
+            <p style="font-size:13px;line-height:1.65;margin:0">If a unit's ad-revenue share earns less than its $149 repayment in any of its first 6 months, we credit the difference. You can't go backwards while your corridor fills. After month 6, standard revenue share applies.</p>
+          </div>
+          <button onClick="{{ rtoNext }}" style="margin-top:20px;font-family:'Overpass',sans-serif;font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;background:#00F5D4;color:#171A1F;border:none;padding:14px 26px;border-radius:2px;cursor:pointer">Continue to finance</button>
+        </div>
+      </sc-if>
+      <sc-if value="{{ rto2 }}" hint-placeholder-val="{{ false }}">
+        <div style="background:#fff;border:1px solid rgba(23,26,31,.12);padding:28px 32px">
+          <h2 style="font-family:'Overpass',sans-serif;font-weight:800;font-size:20px;margin:0 0 8px">2 · Finance partner handoff</h2>
+          <p style="font-size:14px;color:#6B6660;line-height:1.6;margin:0 0 18px">Rent-to-own contracts are written by our finance partner. You'll authorise a credit check on their secure page — takes about 4 minutes, decision usually same day.</p>
+          <div style="border:1px solid rgba(23,26,31,.15);padding:20px 24px;display:flex;align-items:center;gap:18px">
+            <div style="width:52px;height:52px;background:#F1EFEB;border:1px solid rgba(23,26,31,.15);display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:14px;flex:none">MAF</div>
+            <div style="flex:1"><div style="font-weight:600;font-size:15px">Metro Asset Finance</div><div style="font-size:13px;color:#6B6660;margin-top:2px">AFSL 448 291 · equipment finance since 2004 · your data goes only to them</div></div>
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#1D7A4F;font-weight:600">SECURE ↗</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px;margin-top:18px;font-size:13px;color:#6B6660">
+            <div style="display:flex;gap:10px"><span style="color:#1D7A4F">✓</span>What they check: ABN age (&gt;12 mo), director ID, basic credit file</div>
+            <div style="display:flex;gap:10px"><span style="color:#1D7A4F">✓</span>What they don't need: property security, personal guarantees under 20 units</div>
+            <div style="display:flex;gap:10px"><span style="color:#1D7A4F">✓</span>Total cost of credit shown before you sign — no exit fees after month 12</div>
+          </div>
+          <div style="display:flex;gap:10px;margin-top:20px">
+            <button onClick="{{ rtoBack }}" style="font-family:'Overpass',sans-serif;font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;background:transparent;color:#171A1F;border:2px solid #171A1F;padding:12px 22px;border-radius:2px;cursor:pointer">Back</button>
+            <button onClick="{{ rtoNext }}" style="font-family:'Overpass',sans-serif;font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;background:#00F5D4;color:#171A1F;border:none;padding:14px 26px;border-radius:2px;cursor:pointer">Continue with Metro ↗</button>
+          </div>
+        </div>
+      </sc-if>
+      <sc-if value="{{ rto3 }}" hint-placeholder-val="{{ false }}">
+        <sc-if value="{{ apPending }}" hint-placeholder-val="{{ true }}">
+          <div style="background:#fff;border:1px solid rgba(23,26,31,.12);padding:40px;text-align:center">
+            <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;color:#008E7B">APPLICATION SUBMITTED · MAF-77120</div>
+            <h2 style="font-family:'Overpass',sans-serif;font-weight:900;font-size:28px;margin:12px 0 8px">With the underwriter</h2>
+            <p style="font-size:14px;color:#6B6660;line-height:1.6;margin:0 auto;max-width:420px">Most decisions land within 4 business hours. We'll SMS you — nothing to do meanwhile. Your install slot (Mon 27 Jul) is held.</p>
+            <div style="display:inline-flex;gap:8px;margin-top:22px">
+              <span style="width:10px;height:10px;border-radius:50%;background:#00F5D4"></span><span style="width:10px;height:10px;border-radius:50%;background:rgba(0,245,212,.45)"></span><span style="width:10px;height:10px;border-radius:50%;background:rgba(0,245,212,.2)"></span>
+            </div>
+          </div>
+        </sc-if>
+        <sc-if value="{{ apApproved }}" hint-placeholder-val="{{ false }}">
+          <div style="background-color:#171A1F;background-image:radial-gradient(circle, rgba(244,246,245,.12) 1.2px, transparent 1.7px);background-size:10px 10px;padding:44px;text-align:center">
+            <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;color:rgba(244,246,245,.55)">MAF-77120 · DECISION</div>
+            <h2 style="font-family:'Overpass',sans-serif;font-weight:900;font-size:34px;color:#F4F6F5;margin:12px 0 8px">Approved.</h2>
+            <p style="font-size:14px;color:rgba(244,246,245,.75);line-height:1.6;margin:0 auto 8px;max-width:440px">12 × Rove One at $149/mo each, 36 months. First payment 1 September — after your first full month earning.</p>
+            <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:rgba(244,246,245,.6)">DOCS SENT TO OPS@KWIKCOURIERS.COM.AU</div>
+            <button onClick="{{ goSign }}" style="margin-top:22px;font-family:'Overpass',sans-serif;font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;background:#00F5D4;color:#171A1F;border:none;padding:14px 28px;border-radius:2px;cursor:pointer">Sign &amp; book installs</button>
+          </div>
+        </sc-if>
+        <sc-if value="{{ apDeclined }}" hint-placeholder-val="{{ false }}">
+          <div style="background:#fff;border:2px solid #B3401E;padding:36px 40px">
+            <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;color:#B3401E">MAF-77120 · DECISION</div>
+            <h2 style="font-family:'Overpass',sans-serif;font-weight:900;font-size:26px;margin:10px 0 8px">Not approved this time</h2>
+            <p style="font-size:14px;color:#6B6660;line-height:1.65;margin:0 0 18px;max-width:520px">Metro couldn't approve 12 units against the current file (ABN under 12 months). Two ways forward, both real:</p>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+              <div style="border:1px solid rgba(23,26,31,.15);padding:18px 20px"><div style="font-weight:600;font-size:14px">Start with 5 units</div><div style="font-size:13px;color:#6B6660;line-height:1.55;margin-top:4px">Pre-approved at this size. Scale to 12 after 6 months of history.</div></div>
+              <div style="border:1px solid rgba(23,26,31,.15);padding:18px 20px"><div style="font-weight:600;font-size:14px">Reapply after 1 Oct</div><div style="font-size:13px;color:#6B6660;line-height:1.55;margin-top:4px">When the ABN turns 12 months. Your quote is locked until then.</div></div>
+            </div>
+            <button style="margin-top:18px;font-family:'Overpass',sans-serif;font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;background:#171A1F;color:#F1EFEB;border:none;padding:13px 24px;border-radius:2px;cursor:pointer">Talk to a human — 03 9111 0470</button>
+          </div>
+        </sc-if>
+        <div style="display:flex;gap:8px;margin-top:14px;align-items:center">
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.1em;color:#6B6660">PROTOTYPE — APPROVAL STATE:</span>
+          <span onClick="{{ setPending }}" style="font-family:'IBM Plex Mono',monospace;font-size:11px;padding:5px 10px;cursor:pointer;border:1px solid {{ pendBorder }};background:{{ pendBg }}">PENDING</span>
+          <span onClick="{{ setApproved }}" style="font-family:'IBM Plex Mono',monospace;font-size:11px;padding:5px 10px;cursor:pointer;border:1px solid {{ apprBorder }};background:{{ apprBg }}">APPROVED</span>
+          <span onClick="{{ setDeclined }}" style="font-family:'IBM Plex Mono',monospace;font-size:11px;padding:5px 10px;cursor:pointer;border:1px solid {{ declBorder }};background:{{ declBg }}">DECLINED</span>
+        </div>
+      </sc-if>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ isTrack }}" hint-placeholder-val="{{ false }}">
+    <div data-screen-label="Order tracking" style="max-width:1120px;margin:0 auto;padding:36px 40px 80px">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:20px">
+        <div><div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;color:#6B6660">ORDER RV-ORD-0219 · KWIK COURIERS · 12 × ROVE ONE</div><h1 style="font-family:'Overpass',sans-serif;font-weight:900;font-size:28px;margin:6px 0 0">Order tracking</h1></div>
+        <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;background:rgba(0,245,212,.15);color:#008E7B;padding:7px 13px">7 OF 12 LIVE</span>
+      </div>
+      <div style="background-color:#171A1F;background-image:radial-gradient(circle, rgba(244,246,245,.09) 1px, transparent 1.4px);background-size:9px 9px;padding:30px 36px;margin-bottom:14px">
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:0">
+          <div style="position:relative;padding-right:20px"><div style="height:5px;background:#1D7A4F;margin-bottom:14px"></div><div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;color:#1D7A4F">✓ MANUFACTURING</div><div style="font-size:12px;color:rgba(244,246,245,.65);margin-top:4px">12/12 complete · Shenzhen line, QC passed 28 Jun</div></div>
+          <div style="position:relative;padding-right:20px"><div style="height:5px;background:#1D7A4F;margin-bottom:14px"></div><div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;color:#1D7A4F">✓ SHIPPED</div><div style="font-size:12px;color:rgba(244,246,245,.65);margin-top:4px">Arrived Melbourne 9 Jul · cleared customs 11 Jul</div></div>
+          <div style="position:relative;padding-right:20px"><div style="height:5px;background:#00F5D4;box-shadow:0 0 10px rgba(0,245,212,.6);margin-bottom:14px"></div><div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;color:#F4F6F5">● INSTALL BOOKED</div><div style="font-size:12px;color:rgba(244,246,245,.65);margin-top:4px">Your depot · crew of 2 · 27–29 Jul, 6 vehicles/day</div></div>
+          <div style="position:relative"><div style="height:5px;background:rgba(244,246,245,.15);margin-bottom:14px"></div><div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;color:rgba(244,246,245,.45)">○ LIVE</div><div style="font-size:12px;color:rgba(244,246,245,.45);margin-top:4px">Earning from first verified hour</div></div>
+        </div>
+      </div>
+      <div style="background:#fff;border:1px solid rgba(23,26,31,.12)">
+        <div style="display:grid;grid-template-columns:110px 1fr 170px 160px 130px;padding:12px 22px;border-bottom:2px solid #171A1F;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.1em;color:#6B6660"><span>UNIT</span><span>ASSIGNED VEHICLE</span><span>STATUS</span><span>INSTALL SLOT</span><span>SERIAL</span></div>
+        <sc-for list="{{ units }}" as="u" hint-placeholder-count="6">
+          <div style="display:grid;grid-template-columns:110px 1fr 170px 160px 130px;padding:14px 22px;border-bottom:1px solid rgba(23,26,31,.08);align-items:center;font-size:13px">
+            <span style="font-family:'IBM Plex Mono',monospace">{{ u.id }}</span>
+            <span>{{ u.vehicle }}</span>
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:600;background:{{ u.chipBg }};color:{{ u.chipColor }};padding:4px 9px;justify-self:start">{{ u.status }}</span>
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#6B6660">{{ u.slot }}</span>
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#6B6660">{{ u.serial }}</span>
+          </div>
+        </sc-for>
+      </div>
+      <div style="background:#fff;border:1px solid rgba(23,26,31,.12);padding:22px 26px;margin-top:14px">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px">
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;color:#6B6660">ASSIGN VEHICLES · BULK CSV</div>
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#008E7B;cursor:pointer;font-weight:600">TEMPLATE ↓</span>
+        </div>
+        <sc-if value="{{ csvIdle }}" hint-placeholder-val="{{ true }}">
+          <div style="border:2px dashed rgba(23,26,31,.3);padding:26px;text-align:center">
+            <div style="font-size:14px;font-weight:600">Drop fleet.csv here</div>
+            <div style="font-size:12px;color:#6B6660;margin-top:4px">Columns: rego · driver name · depot. We match rows to your 12 units.</div>
+            <button onClick="{{ uploadCsv }}" style="margin-top:14px;font-family:'Overpass',sans-serif;font-weight:800;font-size:12px;letter-spacing:.06em;text-transform:uppercase;background:#00F5D4;color:#171A1F;border:none;padding:11px 20px;border-radius:2px;cursor:pointer">Upload CSV</button>
+          </div>
+        </sc-if>
+        <sc-if value="{{ csvDone }}" hint-placeholder-val="{{ false }}">
+          <div style="background:rgba(29,122,79,.1);border:1px solid rgba(29,122,79,.3);padding:12px 16px;font-size:13px;color:#1D7A4F;font-weight:600">✓ fleet.csv — 10 of 12 rows matched and assigned</div>
+          <div style="border:1px solid rgba(179,64,30,.4);margin-top:10px">
+            <div style="display:grid;grid-template-columns:100px 1fr 160px;padding:10px 16px;border-bottom:1px solid rgba(23,26,31,.08);font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.1em;color:#6B6660"><span>ROW</span><span>ISSUE</span><span>VALUE</span></div>
+            <div style="display:grid;grid-template-columns:100px 1fr 160px;padding:11px 16px;border-bottom:1px solid rgba(23,26,31,.08);font-size:13px;align-items:center"><span style="font-family:'IBM Plex Mono',monospace">7</span><span style="color:#B3401E">Rego not found in fleet list — check for typo</span><span style="font-family:'IBM Plex Mono',monospace;font-size:12px">1KW-9Q2</span></div>
+            <div style="display:grid;grid-template-columns:100px 1fr 160px;padding:11px 16px;font-size:13px;align-items:center"><span style="font-family:'IBM Plex Mono',monospace">11</span><span style="color:#B3401E">Duplicate — rego already assigned to RV-0104</span><span style="font-family:'IBM Plex Mono',monospace;font-size:12px">1KX-3T8</span></div>
+          </div>
+          <div style="font-size:12px;color:#6B6660;margin-top:10px">Fix the two rows in your sheet and re-upload — the 10 matched rows are already saved, re-uploading won't duplicate them.</div>
+        </sc-if>
+      </div>
+      <div style="font-size:12px;color:#6B6660;margin-top:12px">Question about this order? Ticket queue “Orders” answers same business day — or call your account manager, T. Brooks, 03 9111 0466.</div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ isSign }}" hint-placeholder-val="{{ false }}">
+    <div data-screen-label="Contract e-sign" style="max-width:820px;margin:0 auto;padding:36px 40px 80px">
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;color:#6B6660">RENT-TO-OWN · CONTRACT MAF-77120 · KWIK COURIERS PTY LTD</div>
+      <h1 style="font-family:'Overpass',sans-serif;font-weight:900;font-size:30px;margin:6px 0 20px">Sign your agreement</h1>
+      <sc-if value="{{ notSigned }}" hint-placeholder-val="{{ true }}">
+        <div style="background:#fff;border:1px solid rgba(23,26,31,.12);padding:26px 30px">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px">
+            <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;color:#6B6660">CONTRACT SUMMARY · PLAIN ENGLISH</div>
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#008E7B;cursor:pointer;font-weight:600">FULL PDF ↓ · 14 PAGES</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:0;font-size:14px">
+            <div style="display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid rgba(23,26,31,.08)"><span style="color:#6B6660">Units</span><span style="font-family:'IBM Plex Mono',monospace">12 × ROVE ONE · $149/MO EACH · 36 MONTHS</span></div>
+            <div style="display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid rgba(23,26,31,.08)"><span style="color:#6B6660">Total of payments</span><span style="font-family:'IBM Plex Mono',monospace">$64,368 INC GST</span></div>
+            <div style="display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid rgba(23,26,31,.08)"><span style="color:#6B6660">Payout floor</span><span style="font-family:'IBM Plex Mono',monospace">FIRST 6 MONTHS · PER UNIT</span></div>
+            <div style="display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid rgba(23,26,31,.08)"><span style="color:#6B6660">Early exit</span><span style="font-family:'IBM Plex Mono',monospace">NIL FEES AFTER MONTH 12</span></div>
+            <div style="display:flex;justify-content:space-between;padding:11px 0"><span style="color:#6B6660">Ownership</span><span style="font-family:'IBM Plex Mono',monospace">TRANSFERS ON FINAL PAYMENT</span></div>
+          </div>
+        </div>
+        <div style="background:#fff;border:1px solid rgba(23,26,31,.12);padding:26px 30px;margin-top:14px">
+          <label style="display:flex;flex-direction:column;gap:6px;max-width:380px"><span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;color:#6B6660">TYPE YOUR FULL LEGAL NAME TO SIGN</span><input placeholder="e.g. Priya Sharma" style="font-family:'IBM Plex Mono',monospace;font-size:16px;padding:12px 14px;border:2px solid rgba(23,26,31,.15);border-radius:2px;background:#FBFAF8;outline:none" style-focus="border-color: #00F5D4"></label>
+          <div onClick="{{ toggleSignAck }}" style="display:flex;gap:12px;margin-top:16px;cursor:pointer;align-items:flex-start">
+            <div style="flex:none;width:24px;height:24px;border:2px solid #171A1F;background:{{ signAckBg }};color:#171A1F;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px">{{ signAckMark }}</div>
+            <div style="font-size:14px;line-height:1.5">I'm a director or authorised signatory of Kwik Couriers Pty Ltd (ABN 83 602 118 447) and I've read the contract summary above.</div>
+          </div>
+          <button onClick="{{ doSign }}" style="margin-top:18px;font-family:'Overpass',sans-serif;font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;background:{{ signBtnBg }};color:{{ signBtnColor }};border:none;padding:14px 28px;border-radius:2px;cursor:pointer">Sign contract</button>
+          <div style="font-size:11px;color:#6B6660;margin-top:10px">E-signature under the Electronic Transactions Act · a signed copy lands in your email immediately</div>
+        </div>
+      </sc-if>
+      <sc-if value="{{ signed }}" hint-placeholder-val="{{ false }}">
+        <div style="background-color:#171A1F;background-image:radial-gradient(circle, rgba(244,246,245,.12) 1.2px, transparent 1.7px);background-size:10px 10px;padding:44px;text-align:center">
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;color:rgba(244,246,245,.55)">SIGNED 17 JUL 2026, 2:41 PM · COPY EMAILED · AUDIT-LOGGED</div>
+          <h2 style="font-family:'Overpass',sans-serif;font-weight:900;font-size:30px;color:#F4F6F5;margin:12px 0 8px">Countersigning now.</h2>
+          <p style="font-size:14px;color:rgba(244,246,245,.75);margin:0 auto 22px;max-width:440px">Metro Asset Finance countersigns within one business day. Your install week (27–29 Jul) unlocks the moment it lands.</p>
+          <button onClick="{{ goTrack }}" style="font-family:'Overpass',sans-serif;font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;background:#00F5D4;color:#171A1F;border:none;padding:13px 26px;border-radius:2px;cursor:pointer">Track your order →</button>
+        </div>
+      </sc-if>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ isStmt }}" hint-placeholder-val="{{ false }}">
+    <div data-screen-label="Payout statements" style="max-width:1120px;margin:0 auto;padding:36px 40px 80px">
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;color:#6B6660">FLEET PAYOUTS · KWIK COURIERS · 12 UNITS</div>
+      <h1 style="font-family:'Overpass',sans-serif;font-weight:900;font-size:28px;margin:6px 0 20px">Payout statements</h1>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:14px">
+        <div style="background:#fff;border:1px solid rgba(23,26,31,.12);padding:18px 22px"><div style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.1em;color:#6B6660">JULY · ACCRUING</div><div style="font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:26px;margin-top:4px">$2,410</div><div style="font-size:11px;color:#6B6660;margin-top:2px">NET OF RTO OFFSET · 7 UNITS LIVE</div></div>
+        <div style="background:#fff;border:1px solid rgba(23,26,31,.12);padding:18px 22px"><div style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.1em;color:#6B6660">RTO OFFSET / MO</div><div style="font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:26px;margin-top:4px">$1,788</div><div style="font-size:11px;color:#6B6660;margin-top:2px">12 × $149 · DEDUCTED BEFORE PAYOUT</div></div>
+        <div style="background:#fff;border:1px solid rgba(23,26,31,.12);padding:18px 22px"><div style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.1em;color:#6B6660">NEXT PAYOUT</div><div style="font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:26px;margin-top:4px">01 AUG</div><div style="font-size:11px;color:#6B6660;margin-top:2px">TO WESTPAC ···· 8871 · NO FEES</div></div>
+      </div>
+      <div style="background:#fff;border:1px solid rgba(23,26,31,.12);overflow-x:auto">
+        <div style="display:grid;grid-template-columns:120px 1fr 160px 160px 140px 110px;padding:12px 22px;border-bottom:2px solid #171A1F;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.1em;color:#6B6660"><span>MONTH</span><span>UNITS LIVE</span><span>GROSS SHARE (70%)</span><span>RTO REPAYMENT</span><span>NET PAID</span><span></span></div>
+        <div style="display:grid;grid-template-columns:120px 1fr 160px 160px 140px 110px;padding:14px 22px;border-bottom:1px solid rgba(23,26,31,.08);align-items:center;font-size:13px"><span style="font-family:'IBM Plex Mono',monospace">JUN 26</span><span>7 units · 4,182 display hrs</span><span style="font-family:'IBM Plex Mono',monospace">$3,912</span><span style="font-family:'IBM Plex Mono',monospace">−$1,043</span><span style="font-family:'IBM Plex Mono',monospace;font-weight:600">$2,869</span><span style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#008E7B;cursor:pointer">PDF ↓</span></div>
+        <div style="display:grid;grid-template-columns:120px 1fr 160px 160px 140px 110px;padding:14px 22px;border-bottom:1px solid rgba(23,26,31,.08);align-items:center;font-size:13px"><span style="font-family:'IBM Plex Mono',monospace">MAY 26</span><span>4 units · 2,390 display hrs</span><span style="font-family:'IBM Plex Mono',monospace">$2,205</span><span style="font-family:'IBM Plex Mono',monospace">−$596</span><span style="font-family:'IBM Plex Mono',monospace;font-weight:600">$1,609</span><span style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#008E7B;cursor:pointer">PDF ↓</span></div>
+        <div style="display:grid;grid-template-columns:120px 1fr 160px 160px 140px 110px;padding:14px 22px;align-items:center;font-size:13px"><span style="font-family:'IBM Plex Mono',monospace">APR 26</span><span>4 units · 2,102 display hrs · payout floor applied ×1</span><span style="font-family:'IBM Plex Mono',monospace">$1,982</span><span style="font-family:'IBM Plex Mono',monospace">−$596</span><span style="font-family:'IBM Plex Mono',monospace;font-weight:600">$1,535</span><span style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#008E7B;cursor:pointer">PDF ↓</span></div>
+      </div>
+      <div style="font-size:12px;color:#6B6660;margin-top:12px">Gross = 70% of ad revenue across your live units. RTO repayments are offset before payout — there's never a separate bill to pay.</div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: 1360}}">
+class Component extends DCLogic {
+  state = { view: 'buy', qty: 12, install: 'depot', pay: 'invoice', rtoStep: 1, approval: 'pending', signAck: false, signed: false, csv: 'idle' };
+  renderVals() {
+    const s = this.state;
+    const go = (view) => () => { this.setState({ view }); window.scrollTo(0, 0); };
+    const money = (n) => '$' + Math.round(n).toLocaleString('en-AU');
+    const unit = s.qty >= 20 ? 3350 : s.qty >= 10 ? 3650 : 3950;
+    const hardware = s.qty * unit;
+    const installCost = s.install === 'onsite' ? s.qty * 90 : 0;
+    const saving = s.qty * (3950 - unit);
+    const total = hardware + installCost;
+    const gst = total * 0.1;
+    const amber = '#00F5D4', off = 'rgba(23,26,31,.15)';
+    const selStyle = (on) => ({ border: on ? amber : off, bg: on ? 'rgba(0,245,212,.07)' : '#fff' });
+    const t1 = selStyle(s.qty < 10), t2 = selStyle(s.qty >= 10 && s.qty < 20), t3 = selStyle(s.qty >= 20);
+    const dep = selStyle(s.install === 'depot'), ons = selStyle(s.install === 'onsite');
+    const card = selStyle(s.pay === 'card'), inv = selStyle(s.pay === 'invoice');
+    const tab = (id) => ({ color: s.view === id ? '#171A1F' : 'rgba(244,246,245,.75)', bg: s.view === id ? '#00F5D4' : 'transparent' });
+    const ap = s.approval;
+    const apBtn = (on) => ({ border: on ? '#00F5D4' : 'rgba(23,26,31,.25)', bg: on ? 'rgba(0,245,212,.15)' : '#fff' });
+    const chips = {
+      LIVE: { bg: 'rgba(29,122,79,.12)', color: '#1D7A4F' },
+      'INSTALL BOOKED': { bg: 'rgba(0,245,212,.15)', color: '#008E7B' },
+      'AT WAREHOUSE': { bg: 'rgba(23,26,31,.08)', color: '#6B6660' },
+    };
+    const units = [
+      { id: 'RV-0096', vehicle: 'Hiace 2022 · K. Deng', status: 'LIVE', slot: 'DONE 13 JUL', serial: 'SN-88412' },
+      { id: 'RV-0099', vehicle: 'Hiace 2023 · R. Patel', status: 'LIVE', slot: 'DONE 13 JUL', serial: 'SN-88415' },
+      { id: 'RV-0102', vehicle: 'Transit 2021 · A. Costa', status: 'LIVE', slot: 'DONE 14 JUL', serial: 'SN-88419' },
+      { id: 'RV-0104', vehicle: 'Hiace 2022 · J. Woods', status: 'LIVE', slot: 'DONE 14 JUL', serial: 'SN-88420' },
+      { id: 'RV-0107', vehicle: 'Transit 2022 · unassigned', status: 'INSTALL BOOKED', slot: 'MON 27 JUL AM', serial: 'SN-88424' },
+      { id: 'RV-0108', vehicle: 'Hiace 2021 · M. Aden', status: 'INSTALL BOOKED', slot: 'MON 27 JUL PM', serial: 'SN-88425' },
+      { id: 'RV-0109', vehicle: 'Transit 2023 · unassigned', status: 'AT WAREHOUSE', slot: 'TUE 28 JUL', serial: 'SN-88427' },
+      { id: 'RV-0110', vehicle: 'Hiace 2023 · unassigned', status: 'AT WAREHOUSE', slot: 'WED 29 JUL', serial: 'SN-88428' },
+    ].map(u => ({ ...u, chipBg: chips[u.status].bg, chipColor: chips[u.status].color }));
+    return {
+      isBuy: s.view === 'buy', isRto: s.view === 'rto', isTrack: s.view === 'track', isSign: s.view === 'sign', isStmt: s.view === 'stmt',
+      goBuy: go('buy'), goRto: go('rto'), goTrack: go('track'), goSign: go('sign'), goStmt: go('stmt'),
+      stmtColor: tab('stmt').color, stmtBg: tab('stmt').bg,
+      toggleSignAck: () => this.setState(st => ({ signAck: !st.signAck })),
+      signAckBg: s.signAck ? '#00F5D4' : '#fff', signAckMark: s.signAck ? '✓' : '',
+      signBtnBg: s.signAck ? '#00F5D4' : 'rgba(23,26,31,.08)', signBtnColor: s.signAck ? '#171A1F' : '#A19C94',
+      doSign: () => { if (this.state.signAck) { this.setState({ signed: true }); window.scrollTo(0, 0); } },
+      signed: s.signed, notSigned: !s.signed,
+      uploadCsv: () => this.setState({ csv: 'done' }),
+      csvIdle: s.csv === 'idle', csvDone: s.csv === 'done',
+      buyColor: tab('buy').color, buyBg: tab('buy').bg,
+      rtoColor: tab('rto').color, rtoBg: tab('rto').bg,
+      trackColor: tab('track').color, trackBg: tab('track').bg,
+      qty: s.qty, setQty: (e) => this.setState({ qty: Number(e.target.value) }),
+      tier1Border: t1.border, tier1Bg: t1.bg, tier2Border: t2.border, tier2Bg: t2.bg, tier3Border: t3.border, tier3Bg: t3.bg,
+      pickDepot: () => this.setState({ install: 'depot' }), pickOnsite: () => this.setState({ install: 'onsite' }),
+      depotBorder: dep.border, depotBg: dep.bg, onsiteBorder: ons.border, onsiteBg: ons.bg,
+      payCard: () => this.setState({ pay: 'card' }), payInvoice: () => this.setState({ pay: 'invoice' }),
+      cardBorder: card.border, cardBg: card.bg, invBorder: inv.border, invBg: inv.bg,
+      installDays: Math.ceil(s.qty / (s.install === 'onsite' ? 6 : 4)),
+      unitPrice: money(unit), hardware: money(hardware),
+      installCost: installCost ? money(installCost) : 'FREE',
+      saving: saving ? '−' + money(saving) : '$0',
+      total: money(total), gst: money(gst), totalInc: money(total + gst),
+      checkoutLabel: s.pay === 'invoice' ? 'Place order — invoice NET 14' : 'Pay ' + money(total + gst),
+      payback: (unit / 210).toFixed(0),
+      rtoStep: s.rtoStep, rto1: s.rtoStep === 1, rto2: s.rtoStep === 2, rto3: s.rtoStep === 3,
+      rtoBar1: amber, rtoBar2: s.rtoStep >= 2 ? amber : off, rtoBar3: s.rtoStep >= 3 ? amber : off,
+      rtoNext: () => this.setState(st => ({ rtoStep: Math.min(3, st.rtoStep + 1) })),
+      rtoBack: () => this.setState(st => ({ rtoStep: Math.max(1, st.rtoStep - 1) })),
+      apPending: ap === 'pending', apApproved: ap === 'approved', apDeclined: ap === 'declined',
+      setPending: () => this.setState({ approval: 'pending' }),
+      setApproved: () => this.setState({ approval: 'approved' }),
+      setDeclined: () => this.setState({ approval: 'declined' }),
+      pendBorder: apBtn(ap === 'pending').border, pendBg: apBtn(ap === 'pending').bg,
+      apprBorder: apBtn(ap === 'approved').border, apprBg: apBtn(ap === 'approved').bg,
+      declBorder: apBtn(ap === 'declined').border, declBg: apBtn(ap === 'declined').bg,
+      units,
+    };
+  }
+}
+</script>
+</body>
+</html>

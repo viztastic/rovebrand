@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@600;700;800;900&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#F1EFEB;font-family:'IBM Plex Sans',sans-serif;color:#171A1F;-webkit-font-smoothing:antialiased}a{color:#171A1F}a:hover{color:#008E7B}</style>
+</helmet>
+<div data-screen-label="Support">
+  <div style="background:#171A1F">
+    <div style="max-width:1080px;margin:0 auto;padding:0 40px;display:flex;align-items:center;justify-content:space-between;height:60px">
+      <div style="display:flex;align-items:center;gap:10px">
+        <div style="background:#00F5D4;color:#171A1F;font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:12px;padding:5px 8px">RV</div>
+        <span style="font-family:'Overpass',sans-serif;font-weight:900;font-size:15px;color:#F1EFEB;letter-spacing:.02em">ROVE SUPPORT</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:4px">
+        <span onClick="{{ goHelp }}" style="font-size:13px;font-weight:600;cursor:pointer;padding:8px 14px;color:{{ helpColor }};background:{{ helpBg }};border-radius:2px">Help centre</span>
+        <span onClick="{{ goTickets }}" style="font-size:13px;font-weight:600;cursor:pointer;padding:8px 14px;color:{{ ticketsColor }};background:{{ ticketsBg }};border-radius:2px">My tickets</span>
+        <span onClick="{{ goFleet }}" style="font-size:13px;font-weight:600;cursor:pointer;padding:8px 14px;color:{{ fleetColor }};background:{{ fleetBg }};border-radius:2px">Fleet view</span>
+        <a href="index.html" style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.08em;color:#F4F6F5;text-decoration:none;margin-left:16px">ROVEMEDIA.COM.AU →</a>
+      </div>
+    </div>
+  </div>
+
+  <sc-if value="{{ isHelp }}" hint-placeholder-val="{{ true }}">
+    <div data-screen-label="Help centre">
+      <div style="background-color:#171A1F;background-image:radial-gradient(circle, rgba(244,246,245,.11) 1px, transparent 1.5px);background-size:9px 9px;padding:56px 40px 64px">
+        <div style="max-width:680px;margin:0 auto;text-align:center">
+          <h1 style="font-family:'Overpass',sans-serif;font-weight:900;font-size:36px;color:#F1EFEB;margin:0 0 20px">What do you need fixed?</h1>
+          <div style="display:flex;background:#fff;border-radius:2px;overflow:hidden">
+            <input placeholder="Try “screen won't turn on” or “when do I get paid”" style="flex:1;border:none;outline:none;padding:17px 20px;font-family:'IBM Plex Sans',sans-serif;font-size:15px">
+            <button style="font-family:'Overpass',sans-serif;font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;background:#00F5D4;color:#171A1F;border:none;padding:0 26px;cursor:pointer">Search</button>
+          </div>
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:rgba(244,246,245,.55);margin-top:14px">POPULAR: PAYOUT DATE · REPORT A FAULT · MOVING HOUSE · SELLING THE CAR</div>
+        </div>
+      </div>
+      <div style="max-width:1080px;margin:0 auto;padding:40px 40px 80px">
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px">
+          <div style="background:#fff;border:1px solid rgba(23,26,31,.12);padding:24px 26px;cursor:pointer" style-hover="border-color: #00F5D4"><div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;color:#008E7B;margin-bottom:8px">01</div><div style="font-family:'Overpass',sans-serif;font-weight:800;font-size:18px">Install &amp; removal</div><div style="font-size:13px;color:#6B6660;line-height:1.55;margin-top:6px">Booking, what happens on the day, mount care, moving to a new car.</div><div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#6B6660;margin-top:12px">14 ARTICLES</div></div>
+          <div style="background:#fff;border:1px solid rgba(23,26,31,.12);padding:24px 26px;cursor:pointer" style-hover="border-color: #00F5D4"><div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;color:#008E7B;margin-bottom:8px">02</div><div style="font-family:'Overpass',sans-serif;font-weight:800;font-size:18px">Payments &amp; earnings</div><div style="font-size:13px;color:#6B6660;line-height:1.55;margin-top:6px">Verified hours, the $160 cap, payout dates, tax and ABN questions.</div><div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#6B6660;margin-top:12px">11 ARTICLES</div></div>
+          <div style="background:#fff;border:1px solid rgba(23,26,31,.12);padding:24px 26px;cursor:pointer" style-hover="border-color: #00F5D4"><div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;color:#008E7B;margin-bottom:8px">03</div><div style="font-family:'Overpass',sans-serif;font-weight:800;font-size:18px">Screen faults</div><div style="font-size:13px;color:#6B6660;line-height:1.55;margin-top:6px">Diagnostics, reporting, what the 48-hour SLA covers, loaner units.</div><div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#6B6660;margin-top:12px">9 ARTICLES</div></div>
+          <div style="background:#fff;border:1px solid rgba(23,26,31,.12);padding:24px 26px;cursor:pointer" style-hover="border-color: #00F5D4"><div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;color:#008E7B;margin-bottom:8px">04</div><div style="font-family:'Overpass',sans-serif;font-weight:800;font-size:18px">Platform ToS questions</div><div style="font-size:13px;color:#6B6660;line-height:1.55;margin-top:6px">Uber, DoorDash, Amazon Flex — current positions on rooftop devices, updated monthly.</div><div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#6B6660;margin-top:12px">6 ARTICLES</div></div>
+          <div style="background:#fff;border:1px solid rgba(23,26,31,.12);padding:24px 26px;cursor:pointer" style-hover="border-color: #00F5D4"><div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;color:#008E7B;margin-bottom:8px">05</div><div style="font-family:'Overpass',sans-serif;font-weight:800;font-size:18px">Ending your contract</div><div style="font-size:13px;color:#6B6660;line-height:1.55;margin-top:6px">30-day notice, free removal, final payout, selling your vehicle mid-term.</div><div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#6B6660;margin-top:12px">5 ARTICLES</div></div>
+          <div onClick="{{ goTickets }}" style="background:#171A1F;padding:24px 26px;cursor:pointer"><div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;color:#F4F6F5;margin-bottom:8px">CAN'T FIND IT?</div><div style="font-family:'Overpass',sans-serif;font-weight:800;font-size:18px;color:#F1EFEB">Open a ticket</div><div style="font-size:13px;color:rgba(244,246,245,.65);line-height:1.55;margin-top:6px">Faults get a tech within 48 hours. Everything else answered next business day.</div><div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#F4F6F5;margin-top:12px">NEW TICKET →</div></div>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ isTickets }}" hint-placeholder-val="{{ false }}">
+    <div data-screen-label="Ticket flow" style="max-width:1080px;margin:0 auto;padding:36px 40px 80px">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:20px">
+        <div><div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;color:#6B6660">M. HASSAN · CAMRY 2021 · RV-0031</div><h1 style="font-family:'Overpass',sans-serif;font-weight:900;font-size:28px;margin:6px 0 0">My tickets</h1></div>
+        <button style="font-family:'Overpass',sans-serif;font-weight:800;font-size:12px;letter-spacing:.06em;text-transform:uppercase;background:#00F5D4;color:#171A1F;border:none;padding:11px 18px;border-radius:2px;cursor:pointer">New ticket</button>
+      </div>
+      <div style="display:grid;grid-template-columns:340px 1fr;gap:14px;align-items:start">
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <sc-for list="{{ tickets }}" as="t" hint-placeholder-count="3">
+            <div onClick="{{ t.pick }}" style="background:#fff;border:2px solid {{ t.border }};padding:16px 18px;cursor:pointer">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600">{{ t.id }}</span><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:600;background:{{ t.chipBg }};color:{{ t.chipColor }};padding:4px 9px">{{ t.status }}</span></div>
+              <div style="font-size:14px;font-weight:600">{{ t.title }}</div>
+              <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#6B6660;margin-top:4px">{{ t.meta }}</div>
+            </div>
+          </sc-for>
+        </div>
+        <div style="background:#fff;border:1px solid rgba(23,26,31,.12)">
+          <div style="padding:24px 30px;border-bottom:1px solid rgba(23,26,31,.12);display:flex;justify-content:space-between;align-items:flex-start">
+            <div>
+              <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#6B6660">{{ det.id }} · OPENED {{ det.opened }}</div>
+              <h2 style="font-family:'Overpass',sans-serif;font-weight:800;font-size:22px;margin:6px 0 4px">{{ det.title }}</h2>
+              <div style="font-size:13px;color:#6B6660">{{ det.desc }}</div>
+            </div>
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;background:{{ det.chipBg }};color:{{ det.chipColor }};padding:6px 12px;flex:none">{{ det.status }}</span>
+          </div>
+          <div style="padding:20px 30px;border-bottom:1px solid rgba(23,26,31,.12);background:#171A1F">
+            <div style="display:flex;justify-content:space-between;font-family:'IBM Plex Mono',monospace;font-size:11px;color:rgba(244,246,245,.65);margin-bottom:8px"><span>48-HOUR SERVICE GUARANTEE</span><span style="color:#F4F6F5">{{ det.slaLabel }}</span></div>
+            <div style="height:8px;background:rgba(244,246,245,.12)"><div style="height:8px;width:{{ det.slaPct }};background:#F4F6F5;box-shadow:0 0 10px rgba(244,246,245,.5)"></div></div>
+            <div style="font-size:11px;color:rgba(244,246,245,.55);margin-top:6px">SLA deadline: {{ det.deadline }} · verified hours keep accruing while open</div>
+          </div>
+          <div style="padding:24px 30px">
+            <sc-for list="{{ det.steps }}" as="st" hint-placeholder-count="4">
+              <div style="display:flex;gap:14px;padding:11px 0">
+                <div style="flex:none;width:12px;height:12px;border-radius:50%;background:{{ st.dot }};margin-top:3px;box-shadow:{{ st.glow }}"></div>
+                <div style="flex:1"><div style="font-size:14px;font-weight:600;color:{{ st.color }}">{{ st.name }}</div><div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#A19C94;margin-top:2px">{{ st.time }}</div></div>
+              </div>
+            </sc-for>
+            <div style="background:#F1EFEB;padding:14px 18px;margin-top:10px;font-size:13px;line-height:1.6">{{ det.note }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ isFleet }}" hint-placeholder-val="{{ false }}">
+    <div data-screen-label="Fleet support view" style="max-width:1080px;margin:0 auto;padding:36px 40px 80px">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:20px">
+        <div><div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;color:#6B6660">KWIK COURIERS PTY LTD · 12 VEHICLES · FOOTSCRAY DEPOT</div><h1 style="font-family:'Overpass',sans-serif;font-weight:900;font-size:28px;margin:6px 0 0">Fleet support</h1></div>
+        <button style="font-family:'Overpass',sans-serif;font-weight:800;font-size:12px;letter-spacing:.06em;text-transform:uppercase;background:#00F5D4;color:#171A1F;border:none;padding:11px 18px;border-radius:2px;cursor:pointer">New ticket</button>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:14px">
+        <div style="background:#fff;border:1px solid rgba(23,26,31,.12);padding:18px 22px"><div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;color:#6B6660">SCREENS ONLINE</div><div style="font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:28px;margin-top:6px">11<span style="font-size:14px;color:#6B6660">/12</span></div></div>
+        <div style="background:#fff;border:1px solid rgba(23,26,31,.12);padding:18px 22px"><div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;color:#6B6660">OPEN TICKETS</div><div style="font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:28px;margin-top:6px">2</div></div>
+        <div style="background:#fff;border:1px solid rgba(23,26,31,.12);padding:18px 22px"><div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;color:#6B6660">WITHIN SLA</div><div style="font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:28px;margin-top:6px;color:#1D7A4F">2/2</div></div>
+        <div style="background:#fff;border:1px solid rgba(23,26,31,.12);padding:18px 22px"><div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;color:#6B6660">FLEET UPTIME · 30D</div><div style="font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:28px;margin-top:6px">97.8%</div></div>
+      </div>
+      <div style="background:#fff;border:1px solid rgba(23,26,31,.12)">
+        <div style="display:grid;grid-template-columns:110px 1fr 150px 170px 140px;padding:12px 22px;border-bottom:2px solid #171A1F;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.1em;color:#6B6660"><span>TICKET</span><span>VEHICLE / ISSUE</span><span>STATUS</span><span>SLA</span><span>NEXT STEP</span></div>
+        <sc-for list="{{ fleetRows }}" as="r" hint-placeholder-count="5">
+          <div style="display:grid;grid-template-columns:110px 1fr 150px 170px 140px;padding:15px 22px;border-bottom:1px solid rgba(23,26,31,.08);align-items:center;font-size:13px">
+            <span style="font-family:'IBM Plex Mono',monospace">{{ r.id }}</span>
+            <span><span style="font-family:'IBM Plex Mono',monospace">{{ r.unit }}</span> — {{ r.issue }}</span>
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:600;background:{{ r.chipBg }};color:{{ r.chipColor }};padding:4px 9px;justify-self:start">{{ r.status }}</span>
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:{{ r.slaColor }}">{{ r.sla }}</span>
+            <span style="font-size:12px;color:#6B6660">{{ r.next }}</span>
+          </div>
+        </sc-for>
+      </div>
+      <div style="font-size:12px;color:#6B6660;margin-top:12px">Resolved tickets auto-archive after 30 days. SLA clock pauses only when we're waiting on depot access you control.</div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: 1360}}">
+class Component extends DCLogic {
+  state = { view: 'help', sel: 0 };
+  renderVals() {
+    const v = this.state.view;
+    const go = (view) => () => { this.setState({ view }); window.scrollTo(0, 0); };
+    const chips = {
+      NEW: { bg: 'rgba(23,26,31,.08)', color: '#171A1F' },
+      SCHEDULED: { bg: 'rgba(0,245,212,.15)', color: '#008E7B' },
+      'TECH DISPATCHED': { bg: 'rgba(0,245,212,.15)', color: '#008E7B' },
+      RESOLVED: { bg: 'rgba(29,122,79,.12)', color: '#1D7A4F' },
+    };
+    const ticketData = [
+      { id: 'TK-8841', title: 'Panel dark on driver side', meta: 'RV-0031 · OPENED TODAY 3:22 PM', status: 'NEW', opened: 'WED 16 JUL, 3:22 PM',
+        desc: 'Left face not displaying; right face normal. Photo attached.', slaPct: '4%', slaLabel: '46 HRS REMAINING', deadline: 'Fri 18 Jul, 3:22 PM',
+        note: 'Auto-diagnostics ran at 3:24pm: left driver board unresponsive. A swap unit has been reserved at Brunswick depot.',
+        steps: [
+          { name: 'New — ticket received', time: 'TODAY 3:22 PM', done: true },
+          { name: 'Scheduled — tech assigned', time: 'PENDING · USUALLY < 4 HRS', done: false, active: true },
+          { name: 'Tech dispatched', time: '—', done: false },
+          { name: 'Resolved', time: 'SLA FRI 18 JUL 3:22 PM', done: false },
+        ] },
+      { id: 'TK-8802', title: 'Mount rattle over 80 km/h', meta: 'RV-0031 · TECH BOOKED FRI 10 AM', status: 'TECH DISPATCHED', opened: 'TUE 15 JUL, 9:05 AM',
+        desc: 'Rattle from rear clamp on freeway. No visible movement.', slaPct: '62%', slaLabel: '18 HRS REMAINING', deadline: 'Thu 17 Jul, 9:05 AM',
+        note: 'Tech D. Silva dispatched with replacement torque kit. You\u2019ll get an SMS 30 minutes out. Vehicle needed for ~40 minutes.',
+        steps: [
+          { name: 'New — ticket received', time: 'TUE 9:05 AM', done: true },
+          { name: 'Scheduled — tech assigned', time: 'TUE 11:40 AM', done: true },
+          { name: 'Tech dispatched', time: 'TODAY 8:00 AM · D. SILVA', done: true, active: true },
+          { name: 'Resolved', time: 'SLA THU 17 JUL 9:05 AM', done: false },
+        ] },
+      { id: 'TK-8710', title: 'Payout missing referral bonus', meta: 'BILLING · RESOLVED 02 JUL', status: 'RESOLVED', opened: 'MON 30 JUN, 1:15 PM',
+        desc: '$50 referral (J. Okafor) not in June payout.', slaPct: '100%', slaLabel: 'CLOSED IN 41 HRS', deadline: 'met — closed Wed 2 Jul, 6:40 AM',
+        note: 'Referral qualified on 30 Jun after the June run had locked. $50 was paid immediately as an off-cycle transfer — reference OC-2214.',
+        steps: [
+          { name: 'New — ticket received', time: 'MON 1:15 PM', done: true },
+          { name: 'Scheduled — billing review', time: 'MON 4:02 PM', done: true },
+          { name: 'Adjustment processed', time: 'TUE 5:11 PM', done: true },
+          { name: 'Resolved', time: 'WED 6:40 AM', done: true },
+        ] },
+    ];
+    const tickets = ticketData.map((t, i) => ({ ...t,
+      border: this.state.sel === i ? '#00F5D4' : 'rgba(23,26,31,.12)',
+      chipBg: chips[t.status].bg, chipColor: chips[t.status].color,
+      pick: () => this.setState({ sel: i }) }));
+    const d = ticketData[this.state.sel];
+    const det = { ...d, chipBg: chips[d.status].bg, chipColor: chips[d.status].color,
+      steps: d.steps.map(s => ({ ...s,
+        dot: s.done ? '#1D7A4F' : (s.active ? '#00F5D4' : 'rgba(23,26,31,.15)'),
+        glow: s.active ? '0 0 8px rgba(0,245,212,.6)' : 'none',
+        color: s.done || s.active ? '#171A1F' : '#A19C94' })) };
+    const fleetRows = [
+      { id: 'TK-8836', unit: 'RV-0102', issue: 'Won\u2019t power on (Hiace, K. Deng)', status: 'TECH DISPATCHED', sla: '31 HRS LEFT', slaColor: '#008E7B', next: 'Tech ETA today 4pm' },
+      { id: 'TK-8829', unit: 'RV-0096', issue: 'Dead pixel cluster, left face', status: 'SCHEDULED', sla: '40 HRS LEFT', slaColor: '#1D7A4F', next: 'Swap booked Fri 9am' },
+      { id: 'TK-8790', unit: 'RV-0099', issue: 'Auto-dim stuck on night mode', status: 'RESOLVED', sla: 'CLOSED · 22 HRS', slaColor: '#1D7A4F', next: 'Firmware patched' },
+      { id: 'TK-8771', unit: 'RV-0091', issue: 'Mount inspection after car wash damage', status: 'RESOLVED', sla: 'CLOSED · 36 HRS', slaColor: '#1D7A4F', next: 'Re-torqued, cleared' },
+      { id: 'TK-8748', unit: 'RV-0104', issue: 'GPS drift — wrong corridor logged', status: 'RESOLVED', sla: 'CLOSED · 12 HRS', slaColor: '#1D7A4F', next: 'Antenna reseated' },
+    ].map(r => ({ ...r, chipBg: chips[r.status].bg, chipColor: chips[r.status].color }));
+    const tab = (id) => ({
+      color: v === id ? '#171A1F' : 'rgba(244,246,245,.75)',
+      bg: v === id ? '#00F5D4' : 'transparent' });
+    return {
+      isHelp: v === 'help', isTickets: v === 'tickets', isFleet: v === 'fleet',
+      goHelp: go('help'), goTickets: go('tickets'), goFleet: go('fleet'),
+      helpColor: tab('help').color, helpBg: tab('help').bg,
+      ticketsColor: tab('tickets').color, ticketsBg: tab('tickets').bg,
+      fleetColor: tab('fleet').color, fleetBg: tab('fleet').bg,
+      tickets, det, fleetRows,
+    };
+  }
+}
+</script>
+</body>
+</html>
